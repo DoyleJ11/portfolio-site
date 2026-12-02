@@ -1,0 +1,10 @@
+/node_modules/
+/.react-router/
+/build/
+
+.env
+.env.*
+!.env.example
+*.local
+npm-debug.log*
+*.tsbuildinfo
