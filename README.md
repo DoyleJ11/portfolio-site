@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) to see the scaffold. In shells without PowerShell’s script execution restrictions, `npm` works in place of `npm.cmd`.
+Open [the landing page](http://localhost:5173) and follow **Enter Workbench** and **Read case study** to Pulse. You can also open [Workbench](http://localhost:5173/workbench) or [Pulse](http://localhost:5173/projects/pulse) directly. In shells without PowerShell’s script execution restrictions, `npm` works in place of `npm.cmd`.
 
 ## Type check and production build
 
@@ -21,4 +21,4 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-`typecheck` generates React Router’s route types and checks the project with TypeScript. The production build pre-renders static routes into `build/client`. The preview serves that directory at [http://localhost:4173](http://localhost:4173).
+`typecheck` generates React Router’s route types and checks the project with TypeScript. The production build pre-renders static routes into `build/client`. The preview serves their HTML directly, including the [Pulse case study](http://127.0.0.1:4173/projects/pulse) on a fresh visit or refresh.

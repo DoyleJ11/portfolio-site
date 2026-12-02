@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import "@fontsource/dm-serif-display/latin-400.css";
+import "@fontsource-variable/inter/wght.css";
+import "./app.css";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

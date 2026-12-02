@@ -4,7 +4,7 @@ This is Jackson Doyle’s software engineering portfolio. It should help recruit
 
 ## Current state
 
-The plan is accepted and the design passes are complete. The current visible Workbench, Projects, and Pulse frames are the implementation reference. Checkpoint 0 is complete locally. The React Router and TypeScript scaffold is verified and Git is initialized on `main`. Checkpoint 1 covers the first portfolio routes and shared layout.
+The plan is accepted and the design passes are complete. The current visible Workbench, Projects, and Pulse frames are the implementation reference. The scaffold is on GitHub. Checkpoint 1 is complete locally with the landing, Workbench, and Pulse routes. Checkpoint 2 covers the SVG smear between Workbench and Pulse.
 
 - [Accepted portfolio plan](https://chatgpt.com/space/page_3e71c1978f188191bbdcad01ba3508b6)
 - [Portfolio Figma file](https://www.figma.com/design/CRUiPoO32ClUkx6T2uNjj2/Portfolio-%E2%80%94-Inside-the-Computer?node-id=7-298)
@@ -42,11 +42,14 @@ Use React Router and TypeScript. Generate HTML for public routes at build time a
 
 Inspect the Portfolio folder, then scaffold the React Router and TypeScript project while preserving `AGENTS.md` and this handoff. Initialize local Git if needed and add the scaffold’s run and build instructions and ignore rules. Use the GitHub destination Jackson specifies, or confirm the destination and visibility before creating a remote or pushing. Run the scaffold locally, verify type checking and the production build, and review the project structure and Git status with Jackson. The portfolio routes are checkpoint 1.
 
-Completed locally on December 1, 2026. The placeholder at `/` returned HTTP 200 in development and production preview. Type checking passed and the build generated `build/client/index.html` with the page content. See [README.md](./README.md) for the commands. The files are uncommitted for review, and the GitHub destination and visibility are pending.
+Completed on December 1, 2026. The placeholder at `/` returned HTTP 200 in development and production preview. Type checking passed and the build generated `build/client/index.html` with the page content. Jackson committed the scaffold and pushed `main` to GitHub. See [README.md](./README.md) for the commands.
 
 ### Implementation and release
 
 1. **Routes and shared layout.** Connect a simple landing page, the workbench, and a basic Pulse page. Confirm that Pulse can be opened directly and refreshed, and that the workbench reads clearly on a phone.
+
+   Completed locally. The route map defines `/`, `/workbench`, and `/projects/pulse`. Workbench and Pulse share the navigation and use the artwork from the visible Figma frames. Type checking and the production build passed. The static preview served the Pulse HTML on a direct visit and reload. Workbench fit 320px and 390px phone viewports, and the case study link worked with the keyboard and browser Back.
+
 2. **SVG smear.** Test Workbench → Pulse before building the 3D entrance. Keep the outgoing HTML briefly in a non-interactive layer, render Pulse beneath it, apply SVG displacement to the old pixels, then remove the layer. Check desktop and phone, steady navigation, reduced motion, Back, and quick clicks. If SVG falls short visually, test a shader that samples an image of the outgoing pane.
 3. **Computer entrance.** Build the responsive 3D scene, the click or tap into the workbench, the direct shortcuts, and the tappable still. Verify mouse, keyboard, touch, and the still fallback.
 4. **Projects and workbench.** Finish the introduction, Projects index, and both case studies. Verify shared project URLs and the transition between the two project styles.
