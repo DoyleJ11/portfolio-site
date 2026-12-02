@@ -1,4 +1,5 @@
 import cover from "../assets/pulse-cover.png";
+import { RetroMedia } from "../retro-media";
 import type { Route } from "./+types/pulse";
 
 export const meta: Route.MetaFunction = () => [
@@ -11,13 +12,15 @@ export default function Pulse() {
       <h1>Pulse</h1>
 
       <figure>
-        <img
-          className="project-media pulse-cover"
-          src={cover}
-          alt=""
-          width={2112}
-          height={1080}
-        />
+        <RetroMedia className="pulse-cover">
+          <img
+            className="pulse-cover-image"
+            src={cover}
+            alt=""
+            width={2112}
+            height={1080}
+          />
+        </RetroMedia>
         <figcaption className="project-caption">
           <p>A real-time multiplayer party game where songs go head-to-head.</p>
           <a className="text-link" href="https://pulse-liart-zeta.vercel.app/">

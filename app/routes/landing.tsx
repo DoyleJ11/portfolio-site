@@ -1,4 +1,6 @@
 import { href, Link } from "react-router";
+import { MotionToggle } from "../motion-preference";
+import { RetroEffectSelect } from "../retro-preference";
 import type { Route } from "./+types/landing";
 
 export const meta: Route.MetaFunction = () => [
@@ -18,6 +20,10 @@ export default function Landing() {
           <Link className="text-link" to={href("/projects/pulse")}>
             View Pulse
           </Link>
+        </div>
+        <div className="landing-motion site-settings">
+          <RetroEffectSelect />
+          <MotionToggle />
         </div>
       </div>
     </main>

@@ -4,7 +4,7 @@ This is Jackson Doyle’s software engineering portfolio. It should help recruit
 
 ## Current state
 
-The plan is accepted and the design passes are complete. The current visible Workbench, Projects, and Pulse frames are the implementation reference. The scaffold is on GitHub. Checkpoint 1 is complete locally with the landing, Workbench, and Pulse routes. Checkpoint 2 covers the SVG smear between Workbench and Pulse.
+The plan is accepted and the current visible Workbench, Projects, and Pulse frames are the implementation reference. The current pages are working placeholders for a later design pass. The scaffold and first routes are committed. Checkpoint 2 has the Workbench → Pulse shader, SVG fallback, and Reduce motion control. Checkpoint 3 covers the computer entrance.
 
 - [Accepted portfolio plan](https://chatgpt.com/space/page_3e71c1978f188191bbdcad01ba3508b6)
 - [Portfolio Figma file](https://www.figma.com/design/CRUiPoO32ClUkx6T2uNjj2/Portfolio-%E2%80%94-Inside-the-Computer?node-id=7-298)
@@ -13,8 +13,8 @@ The plan is accepted and the design passes are complete. The current visible Wor
 
 - The landing page features a live, floating 3D vintage computer on desktop and phone. On desktop it sits toward the right. Entering it opens the workbench. Projects and Résumé are also available directly from the landing page.
 - The workbench centers the headline “Hey! I’m Jackson, a software engineer building interactive web apps.” and leads into a large featured Pulse visual. The slim bar handles section navigation. The phone view presents the same content and URLs in a simpler single-column layout.
-- Use clean, modern layouts and readable type. A retro filter supplies the character. Keep a slim navigation bar for Workbench, Projects, Résumé, About, and Contact. Give each project page its own colors, imagery, and layout below the bar.
-- A quick pixel smear plays when opening a project or switching between projects on either device. The outgoing content streaks as the incoming project appears. The slim bar stays sharp and steady. About and Résumé open directly, and shared URLs open their destinations immediately.
+- Use clean, modern layouts and readable type. Keep a slim navigation bar for Workbench, Projects, Résumé, About, and Contact. Give each project page its own colors, imagery, and layout below the bar.
+- A viewport-wide pixel bleed plays when opening a project or switching between projects on either device. Parts of the outgoing page linger and streak as the incoming project appears. The slim bar stays sharp and steady. About and Résumé open directly, and shared URLs open their destinations immediately.
 - Provide a labeled Reduce motion control on the landing page and in the slim bar. Start with the device setting and remember any visitor override. With reduced motion, use a tappable still of the computer and immediate page changes.
 - Use a warm background, generous image and video areas, and concise copy as design references. Use the supplied transition clip for the pixel smear. [Amy La’s portfolio](https://amylalai.com/) · [Pulse](https://pulse-liart-zeta.vercel.app/)
 
@@ -50,7 +50,16 @@ Completed on December 1, 2026. The placeholder at `/` returned HTTP 200 in devel
 
    Completed locally. The route map defines `/`, `/workbench`, and `/projects/pulse`. Workbench and Pulse share the navigation and use the artwork from the visible Figma frames. Type checking and the production build passed. The static preview served the Pulse HTML on a direct visit and reload. Workbench fit 320px and 390px phone viewports, and the case study link worked with the keyboard and browser Back.
 
-2. **SVG smear.** Test Workbench → Pulse before building the 3D entrance. Keep the outgoing HTML briefly in a non-interactive layer, render Pulse beneath it, apply SVG displacement to the old pixels, then remove the layer. Check desktop and phone, steady navigation, reduced motion, Back, and quick clicks. If SVG falls short visually, test a shader that samples an image of the outgoing pane.
+2. **Page bleed.** Tune Workbench → Pulse against the supplied transition clip before building the 3D entrance. Gradually reveal Pulse beneath the outgoing page across the viewport while the slim bar stays steady. Check desktop and phone, reduced motion, Back, and quick clicks.
+
+   The page bleed is complete locally. The 1.04-second shader reveals broad, irregular patches and streaks the outgoing pixels around the edges of those patches. Workbench prepares its texture in the background. The SVG fallback starts immediately if capture or WebGL is unavailable. Both Pulse links trigger the effect. Reduce motion follows the device setting until the visitor chooses an override. Verified desktop and phone-width previews, scrolled-frame alignment, Back, rapid navigation, direct Pulse links, refresh, and the saved motion preference. [Transition tuning](./README.md#tune-the-page-transition)
+
+   The bleed starts from the visible Workbench artwork, including the selected retro treatment at click time. Pulse renders its selected treatment as the bleed reveals the new page.
+
+   An earlier CRT overlay, three static retro treatments, and their preview selector were removed after review.
+
+   Retro effects apply to the project artwork on Workbench and Pulse. Jackson chose image-only effects after the full-page filters made interaction sluggish in Zen. The **Effects** selector starts at Off and remembers the chosen treatment. CRT wave, Dithered grain, and CRT + grain each support Reduce motion. The combined treatment applies the grain to the CRT color samples in one shader pass. [Preview instructions](./README.md#try-the-retro-effects)
+
 3. **Computer entrance.** Build the responsive 3D scene, the click or tap into the workbench, the direct shortcuts, and the tappable still. Verify mouse, keyboard, touch, and the still fallback.
 4. **Projects and workbench.** Finish the introduction, Projects index, and both case studies. Verify shared project URLs and the transition between the two project styles.
 5. **Résumé, About, and Contact.** Add résumé highlights and the PDF, the rest of the bio, and confirmed contact details. Verify that recruiters can reach and scan the résumé from the landing page.
@@ -58,9 +67,10 @@ Completed on December 1, 2026. The placeholder at `/` returned HTTP 200 in devel
 
 ## Original references
 
-The original files are local to Jackson’s Windows machine. The second is a chat image in a temporary folder.
+The original files are local to Jackson’s Windows machine. The computer image is a chat image in a temporary folder.
 
 - Transition clip at `%USERPROFILE%\Desktop\transition.mp4`
+- Recording of the initial transition at `%USERPROFILE%\Desktop\Recording 2026-12-01 201814.mp4`
 - Computer image at `%USERPROFILE%\AppData\Local\Temp\codex-clipboard-e923748d-12d8-4601-afb4-7ef2b63a4912.png`
 
 ## New chat prompts

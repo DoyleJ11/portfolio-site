@@ -1,6 +1,7 @@
 import { href, Link } from "react-router";
 import bracket from "../assets/workbench-bracket.svg";
 import coast from "../assets/workbench-coast.webp";
+import { RetroMedia } from "../retro-media";
 import type { Route } from "./+types/workbench";
 
 export const meta: Route.MetaFunction = () => [
@@ -16,8 +17,10 @@ export default function Workbench() {
         className="featured-project"
         to={href("/projects/pulse")}
         aria-labelledby="featured-pulse-action featured-pulse-title"
+        data-project-smear
+        prefetch="intent"
       >
-        <div className="project-media workbench-media">
+        <RetroMedia className="workbench-media">
           <img
             className="workbench-coast"
             src={coast}
@@ -32,7 +35,7 @@ export default function Workbench() {
             width={772}
             height={464}
           />
-        </div>
+        </RetroMedia>
         <div className="project-caption workbench-caption">
           <div>
             <h2 id="featured-pulse-title">Pulse</h2>
