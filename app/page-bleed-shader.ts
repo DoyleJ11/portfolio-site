@@ -1,6 +1,8 @@
 import { createImageProgram, uploadImageTexture } from "./image-shader";
+import lumaDissolve from "./luma-dissolve.frag?raw";
+import { transitionStyles, type TransitionStyle } from "./transition-style";
 
-const fragmentSource = `
+const legacyFragmentSource = `
   #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
   #else
@@ -95,12 +97,13 @@ const fragmentSource = `
 export function startPageBleedShader(
   output: HTMLCanvasElement,
   outgoing: CanvasImageSource,
-  durationMs: number,
+  style: TransitionStyle,
   onFinish: () => void,
+  revealMap: HTMLCanvasElement | null,
 ): (() => void) | null {
-  if (!output.width || !output.height || !Number.isFinite(durationMs) || durationMs <= 0) {
-    return null;
-  }
+  if (!output.width || !output.height) return null;
+  const durationMs = transitionStyles[style].duration;
+  const isDissolve = style === "luma-dissolve";
 
   let gl: WebGLRenderingContext | null;
   try {
@@ -117,15 +120,17 @@ export function startPageBleedShader(
   }
   if (!gl || gl.isContextLost()) return null;
 
-  const program = createImageProgram(gl, fragmentSource);
+  const program = createImageProgram(gl, isDissolve ? lumaDissolve : legacyFragmentSource);
   if (!program) return null;
 
   const buffer = gl.createBuffer();
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   const outgoingTexture = uploadImageTexture(gl, outgoing);
-  if (!buffer || !outgoingTexture) {
+  const mapTexture = revealMap && uploadImageTexture(gl, revealMap, gl.TEXTURE1);
+  if (!buffer || !outgoingTexture || (isDissolve && !mapTexture)) {
     gl.deleteBuffer(buffer);
     gl.deleteTexture(outgoingTexture);
+    gl.deleteTexture(mapTexture);
     gl.deleteProgram(program);
     return null;
   }
@@ -138,6 +143,7 @@ export function startPageBleedShader(
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   gl.uniform1i(gl.getUniformLocation(program, "outgoing"), 0);
+  if (mapTexture) gl.uniform1i(gl.getUniformLocation(program, "revealMap"), 1);
   gl.uniform2f(gl.getUniformLocation(program, "resolution"), gl.drawingBufferWidth, gl.drawingBufferHeight);
   gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
   gl.clearColor(0, 0, 0, 0);
@@ -157,6 +163,7 @@ export function startPageBleedShader(
     gl.useProgram(null);
     gl.deleteBuffer(buffer);
     gl.deleteTexture(outgoingTexture);
+    gl.deleteTexture(mapTexture);
     gl.deleteProgram(program);
   }
 

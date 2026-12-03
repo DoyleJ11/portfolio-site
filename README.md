@@ -17,15 +17,15 @@ To see the page bleed, open Pulse from Workbench with **Reduce motion** off. Wor
 
 ## Try the retro effects
 
-Use **Effects** to choose a treatment for the project artwork on Workbench and Pulse. **CRT wave** rolls a band down the artwork and bends it near the pointer. **Dithered grain** adds a warmer, limited palette with a still texture. **CRT + grain** combines the palette and texture with the rolling band and scanlines. Choose **Off** to show the original artwork. The browser remembers your selection.
+On Workbench and Pulse, hover over **Testing** at the right end of the toolbar, tap it, or focus it and press Enter. Use **Effects** to choose a treatment for the project artwork. **CRT wave** rolls a band down the artwork and bends it near the pointer. **Dithered grain** adds a warmer, limited palette with a still texture. **CRT + grain** combines the palette and texture with the rolling band and scanlines. Choose **Off** to show the original artwork. The browser remembers your selection.
 
 **Reduce motion** keeps each effect still. On touch screens, both CRT treatments roll without pointer input when motion is enabled. Browsers without WebGL use static treatments.
 
 ## Tune the page transition
 
-- **Transition speed.** Change `projectSmearDuration` from `1040` to `1300` for a slower page bleed. The value is in milliseconds and applies to both the shader and the SVG fallback. [app/project-smear-filter.tsx](./app/project-smear-filter.tsx)
-- **Shader shape and pacing.** Adjust `elapsed / durationMs` where it feeds `progress` to change pacing within the duration. `blockSize`, `horizontal`, and `vertical` shape the streaks. [app/page-bleed-shader.ts](./app/page-bleed-shader.ts)
-- **SVG fallback.** `keyTimes` sets relative timing from `0` to `1`. The matching `values` set displacement and how much of the old page stays visible at each point. [app/project-smear-filter.tsx](./app/project-smear-filter.tsx)
+- The experimental 1.45-second dissolve reveals the Pulse lettering and the bright lines in its cover first. Workbench holds in the shadows until a grainy edge eats through its outlines. The shader and SVG fallback share a small brightness map generated once per navigation. [Reveal map](./app/transition-reveal-map.ts)
+- To compare the two animations, open **Testing** on Workbench, turn off **Reduce motion**, and choose **Pixel bleed (old)** or **Luma dissolve (new)** under **Transition**. Open Pulse, then go Back to try the other one. The choice is saved in this browser and controls both the WebGL shader and its SVG fallback. Pixel bleed lasts 1.04 seconds. [Transition settings](./app/transition-style.ts)
+- The fragment shader controls how strongly the old scene influences the reveal and how quickly the threshold crosses the midtones. The SVG fallback mirrors that curve. [Dissolve shader](./app/luma-dissolve.frag) · [SVG fallback](./app/project-smear-filter.tsx)
 
 ## Type check and production build
 

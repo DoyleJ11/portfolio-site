@@ -56,6 +56,8 @@ Completed on December 1, 2026. The placeholder at `/` returned HTTP 200 in devel
 
    The bleed starts from the visible Workbench artwork, including the selected retro treatment at click time. Pulse renders its selected treatment as the bleed reveals the new page.
 
+   **Transition trial for review.** Workbench → Pulse defaults to a 1.45-second dissolve based on the supplied clip. Bright details of the Pulse artwork appear first, and the last pieces of Workbench break up into grain. The right-aligned **Testing** menu groups Effects, Transition, and Reduce motion. Its Transition selector remembers the choice between the new dissolve and the original 1.04-second pixel bleed. [Preview instructions](./README.md#tune-the-page-transition)
+
    An earlier CRT overlay, three static retro treatments, and their preview selector were removed after review.
 
    Retro effects apply to the project artwork on Workbench and Pulse. Jackson chose image-only effects after the full-page filters made interaction sluggish in Zen. The **Effects** selector starts at Off and remembers the chosen treatment. CRT wave, Dithered grain, and CRT + grain each support Reduce motion. The combined treatment applies the grain to the CRT color samples in one shader pass. [Preview instructions](./README.md#try-the-retro-effects)

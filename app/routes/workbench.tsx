@@ -1,7 +1,10 @@
 import { href, Link } from "react-router";
 import bracket from "../assets/workbench-bracket.svg";
 import coast from "../assets/workbench-coast.webp";
+import pulseCover from "../assets/pulse-cover.png";
+import { useReducedMotion } from "../motion-preference";
 import { RetroMedia } from "../retro-media";
+import { transitionPreference } from "../transition-style";
 import type { Route } from "./+types/workbench";
 
 export const meta: Route.MetaFunction = () => [
@@ -9,8 +12,11 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export default function Workbench() {
+  const reducedMotion = useReducedMotion();
+  const transition = transitionPreference.useChoice();
   return (
     <main className="page-width workbench">
+      {transition === "luma-dissolve" && !reducedMotion && <link rel="preload" as="image" href={pulseCover} />}
       <h1>Hey! I’m Jackson, a software engineer building interactive web apps.</h1>
 
       <Link

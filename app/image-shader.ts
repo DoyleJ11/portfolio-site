@@ -39,12 +39,12 @@ export function createImageProgram(gl: WebGLRenderingContext, fragmentSource: st
   return null;
 }
 
-export function uploadImageTexture(gl: WebGLRenderingContext, source: CanvasImageSource) {
+export function uploadImageTexture(gl: WebGLRenderingContext, source: CanvasImageSource, unit: number = gl.TEXTURE0) {
   if (source instanceof SVGImageElement) return null;
   const texture = gl.createTexture();
   if (!texture) return null;
 
-  gl.activeTexture(gl.TEXTURE0);
+  gl.activeTexture(unit);
   gl.bindTexture(gl.TEXTURE_2D, texture);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);

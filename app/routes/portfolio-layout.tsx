@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type MouseEvent } from "react";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import {
   href,
   Link,
@@ -10,12 +10,12 @@ import {
 } from "react-router";
 import {
   isMotionReduced,
-  MotionToggle,
   useReducedMotion,
 } from "../motion-preference";
 import { ProjectSmearFilter } from "../project-smear-filter";
 import { playPageBleed, type PageBleedSnapshot } from "../play-page-bleed";
-import { RetroEffectSelect } from "../retro-preference";
+import { TestingMenu } from "../testing-menu";
+import { defaultTransition, transitionPreference, type TransitionStyle } from "../transition-style";
 import { usePreparedPageFrame } from "../use-prepared-page-frame";
 import { captureTransitionArtwork } from "../transition-artwork";
 
@@ -36,6 +36,7 @@ export default function PortfolioLayout() {
   const overlayCanvas = useRef<HTMLCanvasElement>(null);
   const filter = useRef<SVGFilterElement>(null);
   const outgoing = useRef<OutgoingPane | null>(null);
+  const [playbackStyle, setPlaybackStyle] = useState<TransitionStyle>(defaultTransition);
   const preparedFrame = usePreparedPageFrame(pane, atWorkbench && !reducedMotion);
 
   function captureOutgoingPane(event: MouseEvent<HTMLDivElement>) {
@@ -73,6 +74,8 @@ export default function PortfolioLayout() {
     }
 
     const bounds = pane.current.getBoundingClientRect();
+    // The shader and fallback keep this selection for the entire navigation.
+    setPlaybackStyle(transitionPreference.get());
     const top = header.current.getBoundingClientRect().bottom;
     const paneOffsetTop = bounds.top - top;
     const markup = pane.current.cloneNode(true) as HTMLDivElement;
@@ -113,19 +116,21 @@ export default function PortfolioLayout() {
     const source = overlaySource.current;
     const canvas = overlayCanvas.current;
     const svgFilter = filter.current;
+    const incomingPane = pane.current;
     if (
       navigationType === "POP" ||
       location.pathname !== snapshot.destination ||
       !layer ||
       !source ||
       !canvas ||
-      !svgFilter
+      !svgFilter ||
+      !incomingPane
     ) {
       return;
     }
 
-    return playPageBleed({ layer, source, canvas, filter: svgFilter }, snapshot);
-  }, [location.key, location.pathname, navigationType, reducedMotion]);
+    return playPageBleed({ layer, source, canvas, filter: svgFilter }, snapshot, incomingPane, playbackStyle);
+  }, [location.key, location.pathname, navigationType, reducedMotion, playbackStyle]);
 
   return (
     <>
@@ -145,17 +150,14 @@ export default function PortfolioLayout() {
                 Pulse
               </NavLink>
             </nav>
-            <div className="site-settings">
-              <RetroEffectSelect />
-              <MotionToggle />
-            </div>
+            <TestingMenu key={location.key} />
           </div>
         </header>
         <div className="portfolio-pane" ref={pane}>
           <Outlet />
         </div>
       </div>
-      <ProjectSmearFilter filterRef={filter} />
+      <ProjectSmearFilter filterRef={filter} style={playbackStyle} />
       <div className="project-smear" ref={overlay} hidden inert aria-hidden="true">
         <div className="project-smear-source" ref={overlaySource} />
         <canvas

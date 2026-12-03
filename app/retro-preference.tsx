@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { createChoicePreference } from "./choice-preference";
 
 const effects = {
   off: "Off",
@@ -9,37 +9,12 @@ const effects = {
 
 export type RetroEffect = keyof typeof effects;
 
-const storageKey = "portfolio-retro-effect";
-const preferenceChanged = "portfolio-retro-effect-change";
-let sessionEffect: RetroEffect | undefined;
+const preference = createChoicePreference<RetroEffect>(
+  "portfolio-retro-effect", "off",
+  (value): value is RetroEffect => value !== null && Object.hasOwn(effects, value),
+);
 
-function isRetroEffect(value: string | null): value is RetroEffect {
-  return value !== null && Object.hasOwn(effects, value);
-}
-
-function getEffect(): RetroEffect {
-  if (sessionEffect) return sessionEffect;
-  try {
-    const saved = window.localStorage.getItem(storageKey);
-    if (isRetroEffect(saved)) return saved;
-  } catch {
-    // The selector still works for this session when storage is unavailable.
-  }
-  return "off";
-}
-
-function subscribe(update: () => void) {
-  window.addEventListener("storage", update);
-  window.addEventListener(preferenceChanged, update);
-  return () => {
-    window.removeEventListener("storage", update);
-    window.removeEventListener(preferenceChanged, update);
-  };
-}
-
-export function useRetroEffect() {
-  return useSyncExternalStore(subscribe, getEffect, (): RetroEffect => "off");
-}
+export const useRetroEffect = preference.useChoice;
 
 export function RetroEffectSelect() {
   const effect = useRetroEffect();
@@ -49,18 +24,7 @@ export function RetroEffectSelect() {
       Effects
       <select
         value={effect}
-        onChange={({ currentTarget }) => {
-          const value = currentTarget.value;
-          if (!isRetroEffect(value)) return;
-          sessionEffect = value;
-          try {
-            window.localStorage.setItem(storageKey, value);
-            sessionEffect = undefined;
-          } catch {
-            // Keep the session choice when storage is unavailable.
-          }
-          window.dispatchEvent(new Event(preferenceChanged));
-        }}
+        onChange={({ currentTarget }) => preference.set(currentTarget.value)}
       >
         {Object.entries(effects).map(([value, label]) => (
           <option key={value} value={value}>{label}</option>

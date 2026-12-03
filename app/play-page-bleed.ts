@@ -1,4 +1,5 @@
-import { projectSmearDuration } from "./project-smear-filter";
+import { transitionStyles, type TransitionStyle } from "./transition-style";
+import { createTransitionRevealMap } from "./transition-reveal-map";
 import type { PreparedPageFrame } from "./use-prepared-page-frame";
 import type { TransitionArtwork } from "./transition-artwork";
 
@@ -69,57 +70,75 @@ function cropToViewport(
 export function playPageBleed(
   { layer, source, canvas, filter }: BleedLayers,
   snapshot: PageBleedSnapshot,
+  incomingPane: HTMLElement,
+  style: TransitionStyle,
 ) {
+  const isDissolve = style === "luma-dissolve";
   layer.style.top = `${snapshot.top}px`;
   layer.hidden = false;
   let active = true;
   let stopShader: (() => void) | null = null;
   let finishTimer: number | undefined;
+  let pendingFrame = 0;
+  const mapImage = filter.querySelector<SVGFEImageElement>("[data-reveal-map]");
 
   function finish() {
     if (!active) return;
     active = false;
     window.removeEventListener("resize", finish);
+    cancelAnimationFrame(pendingFrame);
     window.clearTimeout(finishTimer);
     stopShader?.();
     layer.hidden = true;
     delete layer.dataset.renderer;
     source.replaceChildren();
+    mapImage?.removeAttribute("href");
     canvas.width = 1;
     canvas.height = 1;
   }
 
   window.addEventListener("resize", finish, { once: true });
-  const { clientWidth: width, clientHeight: height } = layer;
-  const frame = snapshot.frame;
-  if (frame && width && height) {
-    const image = cropToViewport(
-      frame,
-      snapshot,
-      width,
-      height,
-      getComputedStyle(source).backgroundColor,
-    );
-    if (image) {
-      canvas.width = image.width;
-      canvas.height = image.height;
-      stopShader = frame.startShader(canvas, image, projectSmearDuration, finish);
-      if (stopShader) {
-        layer.dataset.renderer = "shader";
-        return finish;
+  function start() {
+    const map = isDissolve ? createTransitionRevealMap(layer, incomingPane) : null;
+    const { clientWidth: width, clientHeight: height } = layer;
+    const frame = snapshot.frame;
+    if (frame && width && height) {
+      const image = cropToViewport(
+        frame,
+        snapshot,
+        width,
+        height,
+        getComputedStyle(source).backgroundColor,
+      );
+      if (image) {
+        canvas.width = image.width;
+        canvas.height = image.height;
+        stopShader = frame.startShader(canvas, image, style, finish, map);
+        if (stopShader) {
+          layer.dataset.renderer = "shader";
+          return;
+        }
       }
     }
-  }
 
-  // Start the fallback immediately when a texture or a WebGL context isn't ready.
-  const animations = filter.querySelectorAll("animate");
-  if (typeof animations[0]?.beginElement === "function") {
-    source.replaceChildren(snapshot.markup);
+    const animations = filter.querySelectorAll("animate");
+    if (typeof animations[0]?.beginElement !== "function" || (isDissolve && !map)) {
+      finish();
+      return;
+    }
+    if (map && mapImage) mapImage.setAttribute("href", map.toDataURL("image/jpeg", 0.94));
     layer.dataset.renderer = "svg";
     animations.forEach((animation) => animation.beginElement());
-    finishTimer = window.setTimeout(finish, projectSmearDuration);
+    finishTimer = window.setTimeout(finish, transitionStyles[style].duration);
+  }
+
+  source.replaceChildren(snapshot.markup);
+  if (isDissolve) {
+    // Hold the treated outgoing frame while the router restores the new scroll
+    // position. Then the exposure map lines up with the artwork on screen.
+    pendingFrame = requestAnimationFrame(start);
   } else {
-    finish();
+    start();
   }
 
   return finish;

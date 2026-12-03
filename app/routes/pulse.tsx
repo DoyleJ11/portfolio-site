@@ -9,12 +9,13 @@ export const meta: Route.MetaFunction = () => [
 export default function Pulse() {
   return (
     <main className="page-width case-study">
-      <h1>Pulse</h1>
+      <h1 data-transition-ink>Pulse</h1>
 
       <figure>
         <RetroMedia className="pulse-cover">
           <img
             className="pulse-cover-image"
+            data-transition-luma
             src={cover}
             alt=""
             width={2112}
