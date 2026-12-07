@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [the landing page](http://localhost:5173) and follow **Enter Workbench** and **Read case study** to Pulse. You can also open [Workbench](http://localhost:5173/workbench) or [Pulse](http://localhost:5173/projects/pulse) directly. In shells without PowerShell’s script execution restrictions, `npm` works in place of `npm.cmd`.
+Open [the landing page](http://localhost:5173), select **Power on & enter** on the monitor, then select **Read case study** on Workbench to open Pulse. You can also open [Workbench](http://localhost:5173/workbench) or [Pulse](http://localhost:5173/projects/pulse) directly. In shells without PowerShell’s script execution restrictions, `npm` works in place of `npm.cmd`.
 
 To see the page bleed, open Pulse from Workbench with **Reduce motion** off. Workbench prepares the page in the background. When you open Pulse, the bleed takes the visible artwork with it, including the grain, scanlines, and current wave position if selected. An SVG fallback plays when the prepared frame or WebGL is unavailable. Turn on **Reduce motion** to compare the immediate route change. The control starts with the device preference and remembers your choice for this browser.
 
@@ -23,7 +23,7 @@ On Workbench and Pulse, hover over **Testing** at the right end of the toolbar, 
 
 ## Tune the page transition
 
-- The experimental 1.45-second dissolve reveals the Pulse lettering and the bright lines in its cover first. Workbench holds in the shadows until a grainy edge eats through its outlines. The shader and SVG fallback share a small brightness map generated once per navigation. [Reveal map](./app/transition-reveal-map.ts)
+- The 1.45-second dissolve reveals the bright lines in the Pulse cover first. The page title emerges with the surrounding page as the Workbench heading breaks up into grain. The shader and SVG fallback share a small brightness map generated once per navigation. [Reveal map](./app/transition-reveal-map.ts)
 - To compare the two animations, open **Testing** on Workbench, turn off **Reduce motion**, and choose **Pixel bleed (old)** or **Luma dissolve (new)** under **Transition**. Open Pulse, then go Back to try the other one. The choice is saved in this browser and controls both the WebGL shader and its SVG fallback. Pixel bleed lasts 1.04 seconds. [Transition settings](./app/transition-style.ts)
 - The fragment shader controls how strongly the old scene influences the reveal and how quickly the threshold crosses the midtones. The SVG fallback mirrors that curve. [Dissolve shader](./app/luma-dissolve.frag) · [SVG fallback](./app/project-smear-filter.tsx)
 

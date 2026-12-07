@@ -67,8 +67,7 @@ export default function PortfolioLayout() {
       !link.hasAttribute("data-project-smear") ||
       !atWorkbench ||
       isMotionReduced() ||
-      !pane.current ||
-      !header.current
+      !pane.current
     ) {
       return;
     }
@@ -76,7 +75,8 @@ export default function PortfolioLayout() {
     const bounds = pane.current.getBoundingClientRect();
     // The shader and fallback keep this selection for the entire navigation.
     setPlaybackStyle(transitionPreference.get());
-    const top = header.current.getBoundingClientRect().bottom;
+    // Cover the full viewport when there is no toolbar to keep above the effect.
+    const top = header.current?.getBoundingClientRect().bottom ?? 0;
     const paneOffsetTop = bounds.top - top;
     const markup = pane.current.cloneNode(true) as HTMLDivElement;
     markup.querySelectorAll("link").forEach((node) => node.remove());
@@ -135,7 +135,7 @@ export default function PortfolioLayout() {
   return (
     <>
       <div onClickCapture={captureOutgoingPane}>
-        <header className="site-bar" ref={header}>
+        {/* <header className="site-bar" ref={header}>
           <div className="site-bar-inner">
             <Link className="site-brand" to={href("/")}>
               Jackson Doyle
@@ -152,7 +152,7 @@ export default function PortfolioLayout() {
             </nav>
             <TestingMenu key={location.key} />
           </div>
-        </header>
+        </header> */}
         <div className="portfolio-pane" ref={pane}>
           <Outlet />
         </div>

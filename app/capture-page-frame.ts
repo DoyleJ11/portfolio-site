@@ -4,15 +4,16 @@ let embeddedFonts: Promise<string> | undefined;
 
 // Copy the styles used by the portfolio panes to keep the texture small enough
 // to prepare in the background. Keep this list in sync with the pane styles.
+// Copy the font shorthand to avoid html-to-image's font-size rounding.
 const pageStyles = [
   "align-items", "aspect-ratio", "background-color", "border-radius",
-  "border-top", "box-sizing", "color", "column-gap", "display", "font-family",
-  "font-size", "font-style", "font-weight", "grid-template-columns", "height",
+  "border-top", "box-sizing", "color", "column-gap", "display", "font",
+  "grid-template-columns", "height",
   "left", "letter-spacing", "line-height", "margin-bottom", "margin-left",
   "margin-right", "margin-top", "max-width", "min-height", "object-fit",
   "object-position", "overflow", "padding-bottom", "padding-left",
   "padding-right", "padding-top", "position", "right", "row-gap", "text-align",
-  "text-decoration", "text-underline-offset", "top", "translate", "width",
+  "text-decoration", "text-underline-offset", "text-wrap", "top", "translate", "width",
 ];
 
 export async function capturePageFrame(
@@ -43,7 +44,10 @@ export async function capturePageFrame(
     fontEmbedCSS: await embeddedFonts,
     fetchRequestInit: { cache: "force-cache" },
     includeStyleProperties: pageStyles,
-    // The animated overlay is copied at click time, after this base frame is prepared.
-    filter: (node) => node.tagName !== "LINK" && !node.hasAttribute?.("data-retro-overlay"),
+    // Prepare a stable base frame without the retro overlay or Workbench entrance layers.
+    filter: (node) => node.tagName !== "LINK" &&
+      !node.hasAttribute?.("data-retro-overlay") &&
+      !node.hasAttribute?.("data-workbench-name-swap") &&
+      !node.classList?.contains("crt-power-on"),
   });
 }

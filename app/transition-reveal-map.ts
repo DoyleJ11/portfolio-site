@@ -18,31 +18,6 @@ function makeGrain() {
 
 let grain: HTMLCanvasElement | null | undefined;
 
-function keyTitle(ctx: CanvasRenderingContext2D, title: HTMLElement) {
-  const range = document.createRange();
-  range.selectNodeContents(title);
-  const box = range.getBoundingClientRect();
-  const style = getComputedStyle(title);
-  ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  ctx.letterSpacing = style.letterSpacing;
-  const text = title.textContent ?? "";
-  const metrics = ctx.measureText(text);
-  const baseline = box.top + (box.height + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2;
-  // On the light portfolio page the printed title plays the role of the
-  // reference's bright emblem. Only its letterforms get the early exposure.
-  const exposure = ctx.createLinearGradient(box.left, box.top, box.right, box.bottom);
-  exposure.addColorStop(0, "#fff");
-  exposure.addColorStop(1, "#bababa");
-  ctx.strokeStyle = exposure;
-  ctx.lineJoin = "round";
-  ctx.lineWidth = parseFloat(style.fontSize) * 0.22;
-  ctx.globalAlpha = 0.65;
-  ctx.strokeText(text, box.left, baseline);
-  ctx.fillStyle = exposure;
-  ctx.globalAlpha = 0.85;
-  ctx.fillText(text, box.left, baseline);
-}
-
 export function createTransitionRevealMap(layer: HTMLElement, pane: HTMLElement) {
   const bounds = layer.getBoundingClientRect();
   if (!bounds.width || !bounds.height) return null;
@@ -91,7 +66,5 @@ export function createTransitionRevealMap(layer: HTMLElement, pane: HTMLElement)
     ctx.drawImage(image, box.left, box.top, box.width, box.height);
     ctx.restore();
   }
-  const title = pane.querySelector<HTMLElement>("[data-transition-ink]");
-  if (title) keyTitle(ctx, title);
   return map;
 }

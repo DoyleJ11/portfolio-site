@@ -4,18 +4,18 @@ This is Jackson Doyle’s software engineering portfolio. It should help recruit
 
 ## Current state
 
-The plan is accepted and the current visible Workbench, Projects, and Pulse frames are the implementation reference. The current pages are working placeholders for a later design pass. The scaffold and first routes are committed. Checkpoint 2 has the Workbench → Pulse shader, SVG fallback, and Reduce motion control. Checkpoint 3 covers the computer entrance.
+The plan is accepted and the current visible Workbench, Projects, and Pulse frames are the implementation reference. The current pages are working placeholders for a later design pass. The scaffold and first routes are committed. Checkpoint 2 is complete locally. Jackson approved the revised CRT and its introductory scene. The checkpoint 3 entrance now runs from the landing page into Workbench and is ready for review.
 
 - [Accepted portfolio plan](https://chatgpt.com/space/page_3e71c1978f188191bbdcad01ba3508b6)
 - [Portfolio Figma file](https://www.figma.com/design/CRUiPoO32ClUkx6T2uNjj2/Portfolio-%E2%80%94-Inside-the-Computer?node-id=7-298)
 
 ## Experience and design
 
-- The landing page features a live, floating 3D vintage computer on desktop and phone. On desktop it sits toward the right. Entering it opens the workbench. Projects and Résumé are also available directly from the landing page.
-- The workbench centers the headline “Hey! I’m Jackson, a software engineer building interactive web apps.” and leads into a large featured Pulse visual. The slim bar handles section navigation. The phone view presents the same content and URLs in a simpler single-column layout.
+- The landing page shows Jackson Doyle’s name and subtitle beside a floating 3D vintage computer on desktop and above it on phones. The introduction is vertically centered beside the monitor on desktop. Selecting the monitor opens Workbench.
+- The workbench centers the approved `collageTitle_01.png` name artwork above “a software engineer building interactive web apps.” and leads into a large featured Pulse visual. The slim bar handles section navigation. The phone view presents the same content and URLs in a simpler single-column layout.
 - Use clean, modern layouts and readable type. Keep a slim navigation bar for Workbench, Projects, Résumé, About, and Contact. Give each project page its own colors, imagery, and layout below the bar.
 - A viewport-wide pixel bleed plays when opening a project or switching between projects on either device. Parts of the outgoing page linger and streak as the incoming project appears. The slim bar stays sharp and steady. About and Résumé open directly, and shared URLs open their destinations immediately.
-- Provide a labeled Reduce motion control on the landing page and in the slim bar. Start with the device setting and remember any visitor override. With reduced motion, use a tappable still of the computer and immediate page changes.
+- Provide a labeled Reduce motion control in the slim bar’s Testing menu. Start with the device setting and remember any visitor override. With reduced motion, use a tappable still of the computer and immediate page changes.
 - Use a warm background, generous image and video areas, and concise copy as design references. Use the supplied transition clip for the pixel smear. [Amy La’s portfolio](https://amylalai.com/) · [Pulse](https://pulse-liart-zeta.vercel.app/)
 
 ## Current Figma designs
@@ -56,16 +56,52 @@ Completed on December 1, 2026. The placeholder at `/` returned HTTP 200 in devel
 
    The bleed starts from the visible Workbench artwork, including the selected retro treatment at click time. Pulse renders its selected treatment as the bleed reveals the new page.
 
-   **Transition trial for review.** Workbench → Pulse defaults to a 1.45-second dissolve based on the supplied clip. Bright details of the Pulse artwork appear first, and the last pieces of Workbench break up into grain. The right-aligned **Testing** menu groups Effects, Transition, and Reduce motion. Its Transition selector remembers the choice between the new dissolve and the original 1.04-second pixel bleed. [Preview instructions](./README.md#tune-the-page-transition)
+   **Transition trial for review.** Workbench → Pulse defaults to a 1.45-second dissolve based on the supplied clip. Bright details of the Pulse artwork appear first. The Pulse title dissolves with the surrounding page as the Workbench heading clears. The right-aligned **Testing** menu groups Effects, Transition, and Reduce motion. Its Transition selector remembers the choice between the new dissolve and the original 1.04-second pixel bleed. [Preview instructions](./README.md#tune-the-page-transition)
+
+   The transition runs with the toolbar hidden. The overlay starts at the top of the viewport when the toolbar is absent and below the toolbar when it is rendered. [Transition trigger](./app/routes/portfolio-layout.tsx)
+
+   The outgoing WebGL snapshot copies the computed font shorthand and text wrapping. This preserves the Workbench subtitle’s balanced lines and the case study link’s size across repeated visits, including when a quick click uses the SVG fallback. [Frame capture](./app/capture-page-frame.ts)
 
    An earlier CRT overlay, three static retro treatments, and their preview selector were removed after review.
 
    Retro effects apply to the project artwork on Workbench and Pulse. Jackson chose image-only effects after the full-page filters made interaction sluggish in Zen. The **Effects** selector starts at Off and remembers the chosen treatment. CRT wave, Dithered grain, and CRT + grain each support Reduce motion. The combined treatment applies the grain to the CRT color samples in one shader pass. [Preview instructions](./README.md#try-the-retro-effects)
 
-3. **Computer entrance.** Build the responsive 3D scene, the click or tap into the workbench, the direct shortcuts, and the tappable still. Verify mouse, keyboard, touch, and the still fallback.
+3. **Computer entrance.** Build the responsive 3D scene, the click or tap into the workbench, and the tappable still. Verify mouse, keyboard, touch, and the still fallback.
+
+   **Approved monitor, December 3, 2026.** The Raster 15 uses the supplied image for the cream bezel, recessed glass, underslung controls, and low swivel stand. At Jackson’s request, the rear is 40.5 mm shallower, bringing the overall depth to 337.4 mm. Each side has two vent columns. The centered control row has six graphite keys and one lavender power button. The raster artwork is a placeholder for a future portfolio mockup. [Before and after](./modeling/crt-monitor/previews/depth-and-controls.png) · [Reference](./references/compRef1.png) · [Hero](./modeling/crt-monitor/previews/hero.png) · [Front](./modeling/crt-monitor/previews/front.png) · [Side](./modeling/crt-monitor/previews/side.png) · [Rear](./modeling/crt-monitor/previews/rear.png)
+
+   The editable Blender 5.3 scene includes packed textures. To regenerate the model and product renders, run Blender from the project root with `--background --factory-startup --python modeling/crt-monitor/monitor.py -- --render`. The live scene loads the public GLB. A transparent WebP captured from the live browser scene supplies the matching powered-off fallback. [Blender file](./modeling/crt-monitor/raster-15.blend) · [Python source](./modeling/crt-monitor/monitor.py) · [Web asset](./public/models/raster-15.glb) · [Fallback still](./public/models/raster-15-off.webp)
+
+   The revised export contains 28,020 triangles and renders in 35 draw calls. A clean Blender import and the standalone Three.js viewer verified the asset. `ScreenDisplay` is a single curved mesh with a 292 × 219 mm face. `ScreenAnchor` sits at the glass center with local +Z outward and +Y up. A 4:3 canvas texture rendered upright with `flipY = false` and updated on the next frame in the initial screen test. This revision preserves the same geometry, UVs, anchor and embedded artwork. To display the portfolio mockup with the glass material, assign its texture to both `map` and `emissiveMap`.
+
+   **Approved scene.** The monitor floats at the right on desktop and centers below the introduction on phones. The runtime gives the curved glass a dark, reflective finish. The Blender asset retains the original display artwork. The `studio` settings control the camera, lights, materials and idle motion. [Scene and tuning settings](./app/intro/monitor-scene.tsx)
+
+   **Entrance ready for review.** Run `npm run dev`, open `/`, and select **Power on & enter**. The idle motion eases to a stop, the camera aligns with `ScreenAnchor`, and a phosphor line opens onto the existing HTML Workbench. The sequence took about 1.6 seconds in desktop and phone browser checks. With Reduce motion or a WebGL failure, selecting the powered-off still opens Workbench directly. [Timing and framing](./app/intro/monitor-entry.ts) · [Monitor interaction](./app/intro/monitor-preview.tsx) · [Power-on reveal](./app/intro/workbench-power-on.tsx)
+
+   Inspected the initial pose, camera approach, reveal and final page on desktop and phone. The camera finished centered and perpendicular to the glass, with coverage beyond all four viewport edges. The header, heading, featured media and caption matched a direct Workbench visit throughout the reveal. Verified mouse, keyboard, emulated touch, repeated activation, reduced motion, WebGL loss, Back, Forward, refresh and the featured Pulse link. Type checking and the production build passed. [Desktop sequence](./references/monitor-entry-desktop.webp) · [Phone sequence](./references/monitor-entry-phone.webp)
+
 4. **Projects and workbench.** Finish the introduction, Projects index, and both case studies. Verify shared project URLs and the transition between the two project styles.
+
+   Jackson approved the collage name above the Workbench subtitle. The image and subtitle form one heading, and the collage scales within the page width.
+
+   **Name animation trial.** Select **Power on & enter** on the landing page. The plain serif name is visible when the CRT shutters finish opening. Over the next 0.73 seconds, the letters swap left to right into the approved artwork, with a slight tilt on a few cutouts. The cutouts share the original PNG, which preloads during the monitor flight. Direct visits, refresh, and Reduce motion show the finished collage immediately. [Letter masks and timing](./app/workbench-name.tsx)
+
 5. **Résumé, About, and Contact.** Add résumé highlights and the PDF, the rest of the bio, and confirmed contact details. Verify that recruiters can reach and scan the résumé from the landing page.
 6. **Release preview.** Check the production build on desktop and phone, including direct links, Back, refresh, keyboard navigation, motion settings, and the PDF. Choose a static host before publishing.
+
+## 3D Portfolio Development
+
+- Use Blender Agent Studio for model creation, refinement, and render inspection.
+- Preserve editable Blender files and reproducible modeling scripts.
+- Export models as GLB with meaningful mesh names.
+- Use the relevant Three.js skills when developing the introductory scene.
+- After significant modeling changes, render and visually inspect the model before proceeding.
+- After significant frontend changes, open the development website using the browser tools and inspect screenshots of the result.
+- Critically evaluate proportions, materials, lighting, composition, and interaction quality. Fix significant issues rather than only checking whether the code runs.
+- Preserve previously approved design decisions.
+- Keep the implementation simple and avoid unnecessary abstractions or dependencies.
+- Preserve the existing portfolio website. Do not redesign or rebuild it unless explicitly requested.
+- Do not claim visual verification unless the actual rendered output was inspected.
 
 ## Original references
 

@@ -1,31 +1,18 @@
-import { href, Link } from "react-router";
-import { MotionToggle } from "../motion-preference";
-import { RetroEffectSelect } from "../retro-preference";
+import { MonitorPreview } from "../intro/monitor-preview";
 import type { Route } from "./+types/landing";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "Jackson Doyle | Portfolio" },
+  { title: "Jackson Doyle" },
 ];
 
 export default function Landing() {
   return (
     <main className="page-width landing">
-      <div>
+      <div className="landing-intro">
         <h1>Jackson Doyle</h1>
-        <p>Software engineer building interactive web apps.</p>
-        <div className="landing-links">
-          <Link className="primary-link" to={href("/workbench")}>
-            Enter Workbench <span aria-hidden="true">→</span>
-          </Link>
-          <Link className="text-link" to={href("/projects/pulse")}>
-            View Pulse
-          </Link>
-        </div>
-        <div className="landing-motion site-settings">
-          <RetroEffectSelect />
-          <MotionToggle />
-        </div>
+        <p>a software engineer building interactive web apps.</p>
       </div>
+      <MonitorPreview />
     </main>
   );
 }
