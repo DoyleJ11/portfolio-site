@@ -5,5 +5,6 @@ export default [
   layout("routes/portfolio-layout.tsx", [
     route("workbench", "routes/workbench.tsx"),
     route("projects/pulse", "routes/pulse.tsx"),
+    route("projects/lovecapsule", "routes/lovecapsule.tsx"),
   ]),
 ] satisfies RouteConfig;

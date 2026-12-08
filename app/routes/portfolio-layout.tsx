@@ -18,6 +18,7 @@ import { TestingMenu } from "../testing-menu";
 import { defaultTransition, transitionPreference, type TransitionStyle } from "../transition-style";
 import { usePreparedPageFrame } from "../use-prepared-page-frame";
 import { captureTransitionArtwork } from "../transition-artwork";
+import { SiteFooter } from "../site-footer";
 
 type OutgoingPane = PageBleedSnapshot & {
   locationKey: string;
@@ -29,6 +30,7 @@ export default function PortfolioLayout() {
   const navigationType = useNavigationType();
   const reducedMotion = useReducedMotion();
   const atWorkbench = Boolean(matchPath("/workbench", location.pathname));
+  const atProject = Boolean(matchPath("/projects/:project", location.pathname));
   const header = useRef<HTMLElement>(null);
   const pane = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -37,6 +39,7 @@ export default function PortfolioLayout() {
   const filter = useRef<SVGFilterElement>(null);
   const outgoing = useRef<OutgoingPane | null>(null);
   const [playbackStyle, setPlaybackStyle] = useState<TransitionStyle>(defaultTransition);
+  // Long case studies use the SVG transition fallback; cache the shorter Workbench.
   const preparedFrame = usePreparedPageFrame(pane, atWorkbench && !reducedMotion);
 
   function captureOutgoingPane(event: MouseEvent<HTMLDivElement>) {
@@ -65,7 +68,7 @@ export default function PortfolioLayout() {
     outgoing.current = null;
     if (
       !link.hasAttribute("data-project-smear") ||
-      !atWorkbench ||
+      !(atWorkbench || atProject) ||
       isMotionReduced() ||
       !pane.current
     ) {
@@ -86,6 +89,9 @@ export default function PortfolioLayout() {
     markup.style.width = `${bounds.width}px`;
 
     const frame = preparedFrame.current;
+    const livePhotos = pane.current.querySelector("[data-live-carousel]")?.getBoundingClientRect();
+    // Keep an on-screen carousel current instead of using its older cached photo.
+    const photosVisible = livePhotos && livePhotos.bottom > top && livePhotos.top < window.innerHeight;
     const artwork = captureTransitionArtwork(pane.current, markup, top);
     const frameMatchesPane =
       frame?.width === pane.current.clientWidth &&
@@ -98,7 +104,7 @@ export default function PortfolioLayout() {
       paneOffsetTop,
       paneOffsetLeft: bounds.left,
       artwork: artwork ?? [],
-      frame: frameMatchesPane && artwork !== null ? frame : null,
+      frame: frameMatchesPane && artwork !== null && !photosVisible ? frame : null,
     };
   }
 
@@ -153,8 +159,9 @@ export default function PortfolioLayout() {
             <TestingMenu key={location.key} />
           </div>
         </header> */}
-        <div className="portfolio-pane" ref={pane}>
+        <div className="portfolio-pane" id="page-top" ref={pane}>
           <Outlet />
+          <SiteFooter />
         </div>
       </div>
       <ProjectSmearFilter filterRef={filter} style={playbackStyle} />

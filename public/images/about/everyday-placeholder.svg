@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960">
+  <rect width="800" height="960" fill="#d8d9e2"/>
+  <circle cx="670" cy="155" r="145" fill="#ece3d5"/>
+  <rect x="117" y="266" width="566" height="456" rx="12" fill="#6f6c78"/>
+  <rect x="148" y="298" width="504" height="222" rx="4" fill="#9693a0"/>
+  <path d="M312 420v-94q38 21 74 18v80" fill="none" stroke="#eee6d8" stroke-width="9" stroke-linejoin="round"/>
+  <ellipse cx="298" cy="425" rx="23" ry="17" transform="rotate(-25 298 425)" fill="#eee6d8"/>
+  <ellipse cx="372" cy="429" rx="23" ry="17" transform="rotate(-25 372 429)" fill="#eee6d8"/>
+  <path d="M450 343h69m-69 22h53m-53 22h60" stroke="#c8c4ca" stroke-width="4"/>
+  <rect x="146" y="548" width="508" height="142" rx="4" fill="#f8f0e1"/>
+  <path d="M203 548v142m56-142v142m57-142v142m56-142v142m57-142v142m56-142v142m57-142v142m56-142v142" stroke="#c3bdae" stroke-width="2"/>
+  <path d="M202 548v82m57-82v82m113-82v82m57-82v82m56-82v82m113-82v82" stroke="#686472" stroke-width="24"/>
+  <rect x="202" y="842" width="396" height="45" rx="22" fill="#eeebdf"/>
+  <text x="400" y="871" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#706878">PHOTO 03 / EVERYDAY LIFE</text>
+</svg>

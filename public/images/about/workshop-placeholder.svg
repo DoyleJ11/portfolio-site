@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960">
+  <rect width="800" height="960" fill="#e4d1b9"/>
+  <path d="M0 730h800v230H0Z" fill="#cfb797"/>
+  <rect x="92" y="108" width="224" height="280" rx="2" fill="#f7ebd4" stroke="#aa9277" stroke-width="3"/>
+  <path d="M204 108v280M92 248h224" stroke="#aa9277" stroke-width="3"/>
+  <path d="M204 335l112-74v127H92v-50l66 29Z" fill="#b9c2a2"/>
+  <rect x="477" y="226" width="235" height="14" rx="3" fill="#95785a"/>
+  <path d="M520 226v-80m38 80v-96m38 96v-60" stroke="#b4a07d" stroke-width="14"/>
+  <rect x="152" y="565" width="496" height="39" rx="5" fill="#a7835f" stroke="#82664c" stroke-width="3"/>
+  <path d="M195 604l-15 192m425-192 15 192M188 714h424" stroke="#937453" stroke-width="20"/>
+  <path d="M255 558l55-55 135 23-55 32Z" fill="#f4e4c8" stroke="#a48d6c" stroke-width="3"/>
+  <path d="M466 505l56-82 32 17-47 65Z" fill="#b9c2a2" stroke="#7e8a6f" stroke-width="3"/>
+  <rect x="477" y="495" width="72" height="58" rx="4" fill="#9da98a"/>
+  <rect x="212" y="842" width="376" height="45" rx="22" fill="#f3e5d0"/>
+  <text x="400" y="871" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#80684e">PHOTO 02 / THE WORKSHOP</text>
+</svg>

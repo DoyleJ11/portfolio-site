@@ -1,0 +1,85 @@
+.workbench-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: center;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 5rem) 0.5rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 2rem;
+}
+
+.about-eyebrow {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-copy h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-block: 1rem 1.5rem;
+}
+
+.about-copy > p:not(.about-eyebrow):not(.about-education) {
+  max-width: 47ch;
+  color: #65594f;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.about-copy > .about-education {
+  display: grid;
+  gap: 0.2rem;
+  margin-block: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid #a7ad95;
+  color: #403a31;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.about-education > span {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.about-education > small { font-size: 0.75rem; color: #695c4f; }
+
+.about-photos { min-width: 0; width: 100%; max-width: 21rem; justify-self: center; }
+.about-photo-stack { position: relative; isolation: isolate; margin-inline: 0.625rem; }
+.about-photo-stack::before,
+.about-photo-stack::after { content: ""; position: absolute; inset: 0.3rem; z-index: -1; border: 1px solid #d8cfc1; background: #e9e0d1; transform: rotate(-5deg); }
+.about-photo-stack::after { background: #e8e8db; transform: rotate(4deg); }
+.about-photo-stage { position: relative; aspect-ratio: 4 / 5; }
+.about-photo-slide { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.875rem; padding: 0.75rem 0.75rem 1rem; border: 1px solid #e1d8ca; background: #fffdf7; box-shadow: 0 0.75rem 1.75rem #4d3b2910; opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+.about-photo-slide[aria-hidden="false"] { opacity: 1; z-index: 1; }
+.about-photo-slide > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; background: #e1ded2; }
+.about-photo-slide > figcaption { color: #695c4f; text-align: center; font-family: var(--display-font); font-size: 0.9375rem; line-height: 1.4; }
+.about-photo-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 1.25rem; }
+.about-photo-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0.5rem; border: 0; border-radius: 50%; background: transparent; color: #5d5146; font: inherit; font-size: 1.15rem; cursor: pointer; }
+.about-photo-controls button:hover { background: #eee8dd; color: #30251f; }
+.about-photo-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.about-photo-controls .about-photo-play { border-radius: 0.25rem; font-size: 0.6875rem; padding-inline: 0.625rem; }
+.about-photo-play > :first-child { font-size: 1rem; }
+.about-photo-paging { display: flex; align-items: center; gap: 0.25rem; }
+.about-photo-count { color: #695c4f; font-size: 0.625rem; font-variant-numeric: tabular-nums; letter-spacing: 0.07em; white-space: nowrap; }
+.about-photo-count > span { margin-inline: 0.25rem; color: #9b9082; }
+.about-photos[data-reduced-motion="true"] .about-photo-slide { transition: none; }
+
+@media (max-width: 56rem) {
+  .workbench-about { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: 2.5rem; }
+  .about-copy h2 { font-size: 2.25rem; }
+  .about-copy > p:not(.about-eyebrow):not(.about-education) { font-size: 0.875rem; line-height: 1.8; }
+}
+
+@media (max-width: 42rem) {
+  .workbench-about { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .about-copy h2 { font-size: clamp(2rem, 7.5vw, 2.625rem); }
+  .about-copy > p:not(.about-eyebrow):not(.about-education) { max-width: 50ch; font-size: 0.9375rem; }
+  .about-photos { max-width: 17.5rem; }
+  .about-photo-controls { margin-top: 1rem; }
+}

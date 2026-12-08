@@ -3,11 +3,13 @@ import { href, Link, useLocation, useNavigationType } from "react-router";
 import bracket from "../assets/workbench-bracket.svg";
 import coast from "../assets/workbench-coast.webp";
 import pulseCover from "../assets/pulse-cover.png";
+import loveCover from "../assets/lovecapsule-cover.svg";
 import { useReducedMotion } from "../motion-preference";
 import { RetroMedia } from "../retro-media";
 import { WorkbenchPowerOn } from "../intro/workbench-power-on";
 import { transitionPreference } from "../transition-style";
 import { WorkbenchName } from "../workbench-name";
+import { WorkbenchAbout } from "../workbench-about";
 import type { Route } from "./+types/workbench";
 
 export const meta: Route.MetaFunction = () => [
@@ -33,11 +35,13 @@ export default function Workbench() {
     <main className="page-width workbench" tabIndex={-1}>
       {phase === "power-on" && <WorkbenchPowerOn onFinish={() => setIntro("name")} />}
       {transition === "luma-dissolve" && !reducedMotion && <link rel="preload" as="image" href={pulseCover} />}
+      {transition === "luma-dissolve" && !reducedMotion && <link rel="preload" as="image" href={loveCover} />}
       <h1>
         <WorkbenchName showPlain={phase !== "idle"} play={phase === "name"} onFinish={() => setIntro("idle")} />
         a software engineer building interactive web apps.
       </h1>
       <Link
+        id="case-studies"
         className="featured-project"
         to={href("/projects/pulse")}
         aria-labelledby="featured-pulse-action featured-pulse-title"
@@ -70,6 +74,32 @@ export default function Workbench() {
           </span>
         </div>
       </Link>
+      <Link
+        className="featured-project"
+        to={href("/projects/lovecapsule")}
+        aria-labelledby="featured-love-action featured-love-title"
+        data-project-smear
+        prefetch="intent"
+      >
+        <RetroMedia className="workbench-love-media">
+          <img
+            src={loveCover}
+            alt="An illustrated love letter in an envelope, saved to open on an anniversary."
+            width={2112}
+            height={1080}
+          />
+        </RetroMedia>
+        <div className="project-caption workbench-caption">
+          <div>
+            <h2 id="featured-love-title">LoveCapsule</h2>
+            <p>A couples diary that saves everyday moments for a future reveal.</p>
+          </div>
+          <span id="featured-love-action" className="text-link">
+            Read case study <span aria-hidden="true">↗</span>
+          </span>
+        </div>
+      </Link>
+      <WorkbenchAbout />
     </main>
   );
 }

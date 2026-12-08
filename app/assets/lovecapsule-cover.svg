@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2112" height="1080" viewBox="0 0 2112 1080">
+  <defs>
+    <pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".7" fill="#885747" opacity=".08"/></pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#683e30" flood-opacity=".17"/></filter>
+  </defs>
+  <rect width="2112" height="1080" fill="#e8c5b7"/>
+  <rect width="2112" height="1080" fill="url(#paper)"/>
+  <path d="M0 830C330 655 395 1200 690 1045M1580-40c120 380 410 140 600 360" fill="none" stroke="#f6e3d7" stroke-width="2"/>
+  <circle cx="1675" cy="900" r="260" fill="none" stroke="#d8a998" stroke-width="1.5"/>
+  <circle cx="1675" cy="900" r="280" fill="none" stroke="#d8a998" stroke-width="1.5"/>
+  <text x="550" y="100" font-family="Arial,sans-serif" font-size="19" letter-spacing="5" fill="#745245">A LITTLE SOMETHING FOR LATER</text>
+  <text x="1690" y="100" text-anchor="end" font-family="Arial,sans-serif" font-size="19" letter-spacing="4" fill="#745245">LOVECAPSULE</text>
+  <g transform="rotate(-7 1040 530)" filter="url(#shadow)">
+    <rect x="596" y="194" width="830" height="610" rx="8" fill="#fff8e9" stroke="#c4a393" stroke-width="2"/>
+    <text x="654" y="271" font-family="Arial,sans-serif" font-size="18" letter-spacing="4" fill="#95766a">TO MY FAVORITE PERSON</text>
+    <text x="654" y="395" font-family="Georgia,serif" font-size="83" fill="#614536">For you,</text>
+    <text x="654" y="490" font-family="Georgia,serif" font-size="83" font-style="italic" fill="#614536">always.</text>
+    <path d="M655 554h500M655 594h440M655 634h480" stroke="#dbc8b6" stroke-width="2"/>
+  </g>
+  <g transform="rotate(4 1070 680)" filter="url(#shadow)">
+    <rect x="568" y="425" width="1016" height="470" rx="9" fill="#d8a28d" stroke="#a77963" stroke-width="2"/>
+    <path d="M573 432l475 325q29 19 58 0l474-325" fill="#e3b7a4" stroke="#b7846e" stroke-width="2"/>
+    <path d="M573 886l365-252M1577 886l-364-252" fill="none" stroke="#b7846e" stroke-width="2"/>
+    <circle cx="1076" cy="727" r="54" fill="#a14e40" stroke="#8d4135" stroke-width="3"/>
+    <circle cx="1076" cy="727" r="44" fill="none" stroke="#bd7663" stroke-width="1.5"/>
+    <path d="M1076 748l-22-22c-25-27 17-44 22-19 7-25 47-8 22 19z" fill="none" stroke="#f0cab5" stroke-width="3"/>
+    <text x="619" y="841" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#694a3d">SEALED UNTIL OUR NEXT CHAPTER</text>
+  </g>
+  <g transform="rotate(-10 1557 368)">
+    <rect x="1427" y="248" width="260" height="212" rx="3" fill="#f9edce" stroke="#af977b" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="1557" y="305" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" fill="#8b7059">OPEN ON</text>
+    <text x="1557" y="354" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#684b3c">our</text>
+    <text x="1557" y="401" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#684b3c">anniversary</text>
+  </g>
+  <text x="550" y="1010" font-family="Arial,sans-serif" font-size="18" letter-spacing="3" fill="#745245">SMALL MOMENTS. SOMETHING TO LOOK FORWARD TO.</text>
+  <text x="1690" y="1010" text-anchor="end" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#745245">with love.</text>
+</svg>
