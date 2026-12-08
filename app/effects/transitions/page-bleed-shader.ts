@@ -1,4 +1,4 @@
-import { createImageProgram, uploadImageTexture } from "./image-shader";
+import { createImageProgram, uploadImageTexture } from "../image-shader";
 import lumaDissolve from "./luma-dissolve.frag?raw";
 import { transitionStyles, type TransitionStyle } from "./transition-style";
 

@@ -35,9 +35,9 @@ On Workbench and Pulse, hover over **Testing** at the right end of the toolbar, 
 
 ## Tune the page transition
 
-- The 1.45-second dissolve reveals the bright lines in the Pulse cover first. The page title emerges with the surrounding page as the Workbench heading breaks up into grain. The shader and SVG fallback share a small brightness map generated once per navigation. [Reveal map](./app/transition-reveal-map.ts)
-- To compare the two animations, open **Testing** on Workbench, turn off **Reduce motion**, and choose **Pixel bleed (old)** or **Luma dissolve (new)** under **Transition**. Open Pulse, then go Back to try the other one. The choice is saved in this browser and controls both the WebGL shader and its SVG fallback. Pixel bleed lasts 1.04 seconds. [Transition settings](./app/transition-style.ts)
-- The fragment shader controls how strongly the old scene influences the reveal and how quickly the threshold crosses the midtones. The SVG fallback mirrors that curve. [Dissolve shader](./app/luma-dissolve.frag) · [SVG fallback](./app/project-smear-filter.tsx)
+- The 1.45-second dissolve reveals the bright lines in the Pulse cover first. The page title emerges with the surrounding page as the Workbench heading breaks up into grain. The shader and SVG fallback share a small brightness map generated once per navigation. [Reveal map](./app/effects/transitions/transition-reveal-map.ts)
+- To compare the two animations, open **Testing** on Workbench, turn off **Reduce motion**, and choose **Pixel bleed (old)** or **Luma dissolve (new)** under **Transition**. Open Pulse, then go Back to try the other one. The choice is saved in this browser and controls both the WebGL shader and its SVG fallback. Pixel bleed lasts 1.04 seconds. [Transition settings](./app/effects/transitions/transition-style.ts)
+- The fragment shader controls how strongly the old scene influences the reveal and how quickly the threshold crosses the midtones. The SVG fallback mirrors that curve. [Dissolve shader](./app/effects/transitions/luma-dissolve.frag) · [SVG fallback](./app/effects/transitions/project-smear-filter.tsx)
 
 ## Type check and production build
 
@@ -59,26 +59,42 @@ npm.cmd run preview
 
 `typecheck` generates React Router’s route types and checks the project with TypeScript. The production build pre-renders static routes into `build/client`. The preview serves their HTML directly, including the [Pulse case study](http://127.0.0.1:4173/projects/pulse) and [LoveCapsule case study](http://127.0.0.1:4173/projects/lovecapsule) on a fresh visit or refresh.
 
+## Repository structure
+
+- `app/routes/` contains the pages and shared portfolio route layout. `app/intro/`, `app/workbench/`, and `app/case-studies/` hold their feature code.
+- `app/layout/`, `app/preferences/`, and `app/effects/` hold the shared footer and menu, saved visitor preferences, and visual effects.
+- `app/assets/` contains media imported by the application. `public/` holds files served at fixed URLs, including the monitor model, fallback still, About photos, and résumé PDF.
+- `docs/` contains case study drafts and design references. `modeling/crt-monitor/` contains the editable Blender model, source script, and review renders.
+
+## Hosting plan
+
+The portfolio can use GitHub Pages on the existing public repository, with `jackcdoyle.com` as the primary address. Hosting and standard GitHub Actions runners are free for this public repo. The domain registration renews separately. The current site is still served by Netlify, so the DNS cutover is part of the release. [GitHub Pages publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage)
+
+1. When the release is ready, choose **GitHub Actions** under [Settings → Pages](https://github.com/DoyleJ11/portfolio-site/settings/pages). Set the workflow to run `npm ci`, `npm run typecheck`, and `npm run build` on Node.js 24, upload `build/client`, and deploy after successful builds on `main`. [GitHub Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+2. Verify `jackcdoyle.com` in the GitHub account’s Pages settings using the TXT record GitHub supplies. Add `jackcdoyle.com` as the repository’s custom domain before changing the web records. The app already uses root-relative URLs, which fit the custom domain. A preview at `doylej11.github.io/portfolio-site/` would need the `/portfolio-site/` prefix configured for Vite, React Router, and public asset links. [Domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
+3. At the current DNS provider, replace the apex web records with GitHub’s four `A` records. They are `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`. Replace the `www` web records with a `CNAME` targeting `doylej11.github.io`. Keep the existing mail and verification records. [GitHub Pages DNS records](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#dns-records-for-your-custom-domain)
+4. Once GitHub validates DNS and provisions the certificate, enable **Enforce HTTPS**. Check `www` redirects to `jackcdoyle.com`, then open and refresh `/workbench`, `/projects/pulse`, and `/projects/lovecapsule` directly. Check `/Doyle_Resume.pdf` and the monitor entrance on the deployed site.
+
 ## Pulse case study draft
 
 Open [Pulse](http://localhost:5173/projects/pulse) for the first six-section draft: TL;DR, Problem, Solution, Engineering, Results, and Learnings. Desktop uses a sticky left section menu; on phones, use **On this page**. Section URLs such as `/projects/pulse#engineering` are shareable.
 
-The matchup and song-selection illustrations are placeholders for real gameplay captures. The [written draft](./docs/PULSE_CASE_STUDY_DRAFT.md) records the copy, source evidence, and editorial follow-ups. Page markup lives in `app/routes/pulse.tsx`, with its scoped styles in `app/pulse-case-study.css`.
+The matchup and song-selection illustrations are placeholders for real gameplay captures. The [written draft](./docs/PULSE_CASE_STUDY_DRAFT.md) records the copy, source evidence, and editorial follow-ups. Page markup lives in `app/routes/pulse.tsx`, with its scoped styles in `app/case-studies/pulse-case-study.css`.
 
 ## LoveCapsule case study draft
 
-LoveCapsule appears directly below Pulse on [Workbench](http://localhost:5173/workbench) and opens at [LoveCapsule](http://localhost:5173/projects/lovecapsule). It uses the same six sections, desktop sidebar and phone section menu. Footer links let visitors move between both case studies. The shared section components are in `app/case-study.tsx`; LoveCapsule markup and styles are in `app/routes/lovecapsule.tsx` and `app/lovecapsule-case-study.css`.
+LoveCapsule appears directly below Pulse on [Workbench](http://localhost:5173/workbench) and opens at [LoveCapsule](http://localhost:5173/projects/lovecapsule). It uses the same six sections, desktop sidebar and phone section menu. Footer links let visitors move between both case studies. The shared section components are in `app/case-studies/case-study.tsx`; LoveCapsule markup and styles are in `app/routes/lovecapsule.tsx` and `app/case-studies/lovecapsule-case-study.css`.
 
 The first draft covers the hidden date journal, special-date reveals, anniversary recap, access rules and custom editor. The envelope and app screens are placeholders; the reveal, access and save diagrams explain the inspected code. The [written draft](./docs/LOVECAPSULE_CASE_STUDY_DRAFT.md) records the copy, pinned source evidence and next editorial steps. It describes current private use and a planned public release. Test totals on the page are explicitly dated repository records, not tests rerun during this portfolio edit.
 
 ## Workbench About section and photos
 
-Scroll below both case studies on [Workbench](http://localhost:5173/workbench#about). The short bio, WGU education and hobbies live in `app/workbench-about.tsx`; education text, photos and rotation timing are in `app/about-content.ts`.
+Scroll below both case studies on [Workbench](http://localhost:5173/workbench#about). The short bio, WGU education and hobbies live in `app/workbench/workbench-about.tsx`; education text, photos and rotation timing are in `app/workbench/about-content.ts`.
 
 To replace the placeholder photos:
 
 1. Put your photos in `public/images/about/`. For example, add `jackson.webp`, `workshop.jpg` and `piano.webp`. Portrait photos around 800 × 1000 pixels work well; compressed WebP or JPEG keeps them quick to load.
-2. Open `app/about-content.ts` and replace the corresponding objects in `aboutPhotos`:
+2. Open `app/workbench/about-content.ts` and replace the corresponding objects in `aboutPhotos`:
 
    ```ts
    {

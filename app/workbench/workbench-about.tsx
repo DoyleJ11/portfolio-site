@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { aboutEducation, aboutPhotos, photoIntervalMs } from "./about-content";
-import { useReducedMotion } from "./motion-preference";
+import { useReducedMotion } from "../preferences/motion-preference";
 import "./workbench-about.css";
 
 function AboutPhotos() {

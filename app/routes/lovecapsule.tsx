@@ -1,8 +1,8 @@
 import { href, Link } from "react-router";
 import cover from "../assets/lovecapsule-cover.svg";
-import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-study";
-import { RetroMedia } from "../retro-media";
-import "../lovecapsule-case-study.css";
+import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-studies/case-study";
+import { RetroMedia } from "../effects/retro/retro-media";
+import "../case-studies/lovecapsule-case-study.css";
 import type { Route } from "./+types/lovecapsule";
 
 const repository = "https://github.com/DoyleJ11/LoveCapsule";

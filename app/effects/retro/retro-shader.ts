@@ -1,6 +1,6 @@
-import { createImageProgram, uploadImageTexture } from "./image-shader";
+import { createImageProgram, uploadImageTexture } from "../image-shader";
 import type { RetroEffect } from "./retro-preference";
-import { copyRetroFrame } from "./transition-artwork";
+import { copyRetroFrame } from "../transitions/transition-artwork";
 
 const fragmentSource = `
   #ifdef GL_FRAGMENT_PRECISION_HIGH

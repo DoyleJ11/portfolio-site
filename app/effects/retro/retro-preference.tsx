@@ -1,4 +1,4 @@
-import { createChoicePreference } from "./choice-preference";
+import { createChoicePreference } from "../../preferences/choice-preference";
 
 const effects = {
   off: "Off",

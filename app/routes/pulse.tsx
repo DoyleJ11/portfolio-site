@@ -1,7 +1,7 @@
 import { href, Link } from "react-router";
 import cover from "../assets/pulse-cover.png";
-import { RetroMedia } from "../retro-media";
-import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-study";
+import { RetroMedia } from "../effects/retro/retro-media";
+import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-studies/case-study";
 import type { Route } from "./+types/pulse";
 
 const repository = "https://github.com/DoyleJ11/Pulse";

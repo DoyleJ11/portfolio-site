@@ -1,4 +1,4 @@
-import { createChoicePreference } from "./choice-preference";
+import { createChoicePreference } from "../../preferences/choice-preference";
 
 export const transitionStyles = {
   "luma-dissolve": { label: "Luma dissolve (new)", duration: 1450 },

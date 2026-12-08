@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { useReducedMotion } from "./motion-preference";
+import { useReducedMotion } from "../../preferences/motion-preference";
 import { useRetroEffect, type RetroEffect } from "./retro-preference";
 
 export function RetroMedia({ className, children }: { className?: string; children: ReactNode }) {

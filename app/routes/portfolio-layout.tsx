@@ -11,14 +11,14 @@ import {
 import {
   isMotionReduced,
   useReducedMotion,
-} from "../motion-preference";
-import { ProjectSmearFilter } from "../project-smear-filter";
-import { playPageBleed, type PageBleedSnapshot } from "../play-page-bleed";
-import { TestingMenu } from "../testing-menu";
-import { defaultTransition, transitionPreference, type TransitionStyle } from "../transition-style";
-import { usePreparedPageFrame } from "../use-prepared-page-frame";
-import { captureTransitionArtwork } from "../transition-artwork";
-import { SiteFooter } from "../site-footer";
+} from "../preferences/motion-preference";
+import { ProjectSmearFilter } from "../effects/transitions/project-smear-filter";
+import { playPageBleed, type PageBleedSnapshot } from "../effects/transitions/play-page-bleed";
+import { TestingMenu } from "../layout/testing-menu";
+import { defaultTransition, transitionPreference, type TransitionStyle } from "../effects/transitions/transition-style";
+import { usePreparedPageFrame } from "../effects/transitions/use-prepared-page-frame";
+import { captureTransitionArtwork } from "../effects/transitions/transition-artwork";
+import { SiteFooter } from "../layout/site-footer";
 
 type OutgoingPane = PageBleedSnapshot & {
   locationKey: string;

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { MotionToggle } from "./motion-preference";
-import { RetroEffectSelect } from "./retro-preference";
-import { transitionPreference, transitionStyles } from "./transition-style";
+import { MotionToggle } from "../preferences/motion-preference";
+import { RetroEffectSelect } from "../effects/retro/retro-preference";
+import { transitionPreference, transitionStyles } from "../effects/transitions/transition-style";
 
 export function TestingMenu() {
   const [mode, setMode] = useState<"hover" | "pinned" | null>(null);

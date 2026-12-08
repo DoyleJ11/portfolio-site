@@ -4,12 +4,12 @@ import bracket from "../assets/workbench-bracket.svg";
 import coast from "../assets/workbench-coast.webp";
 import pulseCover from "../assets/pulse-cover.png";
 import loveCover from "../assets/lovecapsule-cover.svg";
-import { useReducedMotion } from "../motion-preference";
-import { RetroMedia } from "../retro-media";
+import { useReducedMotion } from "../preferences/motion-preference";
+import { RetroMedia } from "../effects/retro/retro-media";
 import { WorkbenchPowerOn } from "../intro/workbench-power-on";
-import { transitionPreference } from "../transition-style";
-import { WorkbenchName } from "../workbench-name";
-import { WorkbenchAbout } from "../workbench-about";
+import { transitionPreference } from "../effects/transitions/transition-style";
+import { WorkbenchName } from "../workbench/workbench-name";
+import { WorkbenchAbout } from "../workbench/workbench-about";
 import type { Route } from "./+types/workbench";
 
 export const meta: Route.MetaFunction = () => [
