@@ -25,6 +25,8 @@ npm.cmd run dev
 
 Open [the landing page](http://localhost:5173), select **Power on & enter** on the monitor, then select **Read case study** on Workbench to open Pulse or LoveCapsule. You can also open [Workbench](http://localhost:5173/workbench), [Pulse](http://localhost:5173/projects/pulse), or [LoveCapsule](http://localhost:5173/projects/lovecapsule) directly. In shells without PowerShell’s script execution restrictions, `npm` works in place of `npm.cmd`.
 
+`npm run dev` serves the current source directly. If a tab was open during a dev-server restart and still shows an old error, hard-refresh it once (Ctrl+Shift+R on Windows).
+
 ## Motion and project transitions
 
 Opening a project from Workbench plays the 1.45-second luma dissolve. Workbench prepares a snapshot in the background. Early navigation and visible carousel photos use the SVG transition. A device preference for reduced motion gives visitors a still monitor and immediate navigation.
@@ -57,10 +59,13 @@ Run these commands from the repository root after installing the locked dependen
 
 ```sh
 npx playwright install chromium firefox webkit
+npm run test:dev
 npm run typecheck
 npm run build
 npm run test:e2e
 ```
+
+`test:dev` starts a local Vite server with a fresh dependency cache. In Chromium it opens the live monitor, enters Workbench and follows the Pulse link, then repeats in a reopened tab. An unexpected full-page reload or React hook error fails the check.
 
 Playwright starts its own static preview on loopback port 4174. The route and preference tests exercise all four production routes in Chromium, Firefox and WebKit. To run just these portable checks on a Mac or Linux machine, use `npm run test:e2e -- --project=chromium --project=firefox --project=webkit`.
 
