@@ -9,6 +9,12 @@ The plan is accepted and the current visible Workbench, Projects, and Pulse fram
 - [Accepted portfolio plan](https://chatgpt.com/space/page_3e71c1978f188191bbdcad01ba3508b6)
 - [Portfolio Figma file](https://www.figma.com/design/CRUiPoO32ClUkx6T2uNjj2/Portfolio-%E2%80%94-Inside-the-Computer?node-id=7-298)
 
+## Refinement checkpoints
+
+Jackson approved the [performance and codebase audit](https://chatgpt.com/space/page_cd8816ce5f5481919f0b7f8ae3623d0e) for local implementation. The production site at `1810505` is the visual and behavioral reference. Jackson approved retiring the hidden Testing menu while preserving visitor preferences. He also approved correcting the LoveCapsule heading overflow in its own checkpoint.
+
+- **Comparison set.** The production build passed all 49 browser tests on Windows. The suite covers Chromium, Firefox and WebKit, with 25 Chromium screenshot references from the original build. It includes the four public routes, phone menus and deep links, carousel, saved treatments and fallback. Local recordings cover the monitor entrance and both project transition renderers. See the [browser test instructions](./README.md#browser-regression-checks) to repeat the checks.
+
 ## Laptop setup
 
 Verified on macOS on December 7, 2026 with Node.js 24.1.0 and npm 11.3.0. The cloned repository is at `~/Desktop/portfolio-site`; run npm commands from that directory, where `package.json` lives. Dependencies installed with `npm ci`, type checking passed, and the production build pre-rendered the three routes present at setup. The production preview returned HTTP 200 for those routes and the monitor GLB. Inspected the rendered landing page, Workbench and Pulse, and checked the entrance and case study navigation. The README now includes macOS commands. No application changes were needed for this setup; the existing checkpoint review status is unchanged.

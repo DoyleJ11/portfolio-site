@@ -59,6 +59,23 @@ npm.cmd run preview
 
 `typecheck` generates React Router’s route types and checks the project with TypeScript. The production build pre-renders static routes into `build/client`. The preview serves their HTML directly, including the [Pulse case study](http://127.0.0.1:4173/projects/pulse) and [LoveCapsule case study](http://127.0.0.1:4173/projects/lovecapsule) on a fresh visit or refresh.
 
+## Browser regression checks
+
+Run these commands from the repository root after installing the locked dependencies. On Windows PowerShell, use `npm.cmd` and `npx.cmd`.
+
+```sh
+npx playwright install chromium firefox webkit
+npm run typecheck
+npm run build
+npm run test:e2e
+```
+
+Playwright starts its own static preview on loopback port 4174. The route and preference tests exercise all four production routes in Chromium, Firefox and WebKit. To run just these portable checks on a Mac or Linux machine, use `npm run test:e2e -- --project=chromium --project=firefox --project=webkit`.
+
+The visual project compares Windows Chromium renders with the references in `tests/screenshots/win32/`. They came from a separate production build of commit `1810505`, using Playwright 1.66.0, light mode, local fonts and reduced motion. Widths are 1440, 820, 390 and 320 CSS pixels. The 390 px photo crops retain DPR 2 detail. Long case-study screenshots include all six sections. Check a failed comparison in `test-results/` before changing a reference.
+
+Use `npm run test:e2e -- --project=visual` to repeat just the comparisons on Windows. For an approved reference update, set `PORTFOLIO_TEST_CHECKOUT` to the path of the independently built control checkout and use Playwright’s explicit `--update-snapshots` option. The normal run leaves references untouched. Use the audit’s motion frame strips for camera and shader review.
+
 ## Repository structure
 
 - `app/routes/` contains the pages and shared portfolio route layout. `app/intro/`, `app/workbench/`, and `app/case-studies/` hold their feature code.
