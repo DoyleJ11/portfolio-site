@@ -88,6 +88,7 @@ function AboutPhotos() {
             >
               <img
                 src={photo.src}
+                srcSet={`${photo.small} 1x, ${photo.src} 2x`}
                 alt={photo.alt}
                 width={800}
                 height={960}

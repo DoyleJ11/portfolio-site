@@ -108,14 +108,15 @@ The first draft covers the hidden date journal, special-date reveals, anniversar
 
 Scroll below both case studies on [Workbench](http://localhost:5173/workbench#about). The short bio, WGU education and hobbies live in `app/workbench/workbench-about.tsx`; education text, photos and rotation timing are in `app/workbench/about-content.ts`.
 
-To replace the placeholder photos:
+To replace the About photos:
 
-1. Put your photos in `public/images/about/`. For example, add `jackson.webp`, `workshop.jpg` and `piano.webp`. Portrait photos around 800 × 1000 pixels work well; compressed WebP or JPEG keeps them quick to load.
+1. Put two versions of each photo in `public/images/about/`, at 800 and 1600 pixels on the long edge. Apply its camera orientation before saving and retain its color profile.
 2. Open `app/workbench/about-content.ts` and replace the corresponding objects in `aboutPhotos`:
 
    ```ts
    {
      src: "/images/about/jackson.webp",
+     small: "/images/about/jackson-800.webp",
      alt: "Jackson at his woodworking bench",
      caption: "Making something by hand.",
      position: "50% 35%",

@@ -17,6 +17,8 @@ Jackson approved the [performance and codebase audit](https://chatgpt.com/space/
 
 - **Responsive heading.** LoveCapsule’s mobile title now fits its column. Its existing stacked header takes precedence through 768 px, and the title scales with the narrowest columns. Direct and linked visits fit at all 14 sampled widths from 320 through 1440 px. Only the two intended phone references changed.
 
+- **About photos.** Three 24 MP originals totaled 21.89 MB. The selected 1× set now totals 0.65 MB and the high-density set totals 2.36 MB. Each retains the original color profile and orientation. All nine rendered crops were compared at 1×, 2× and 3×. Original files remain at revision `1810505`. The original public URLs serve the high-density set.
+
 ## Laptop setup
 
 Verified on macOS on December 7, 2026 with Node.js 24.1.0 and npm 11.3.0. The cloned repository is at `~/Desktop/portfolio-site`; run npm commands from that directory, where `package.json` lives. Dependencies installed with `npm ci`, type checking passed, and the production build pre-rendered the three routes present at setup. The production preview returned HTTP 200 for those routes and the monitor GLB. Inspected the rendered landing page, Workbench and Pulse, and checked the entrance and case study navigation. The README now includes macOS commands. No application changes were needed for this setup; the existing checkpoint review status is unchanged.
