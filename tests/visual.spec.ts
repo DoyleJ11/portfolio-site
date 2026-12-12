@@ -31,11 +31,7 @@ for (const { width, height, dpr } of sizes) {
         await readyForScreenshot(page);
         const name = route.split("/").pop() || "landing";
         const readingLayout = route.startsWith("/projects/") && (width === 1440 || width === 390);
-        // The existing LoveCapsule heading overflows at these two widths.
-        // Allow the measured control width while detecting further overflow.
-        const loveWidth: Record<number, number> = { 320: 413, 390: 418 };
-        const maxWidth = name === "lovecapsule" ? loveWidth[width] ?? width : width;
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(maxWidth);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         await expect(page).toHaveScreenshot(`${name}-${width}.png`, {
           fullPage: readingLayout,
           scale: "css",

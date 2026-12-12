@@ -98,7 +98,7 @@
 }
 
 @media (max-width: 48rem) {
-  .lc-heading { display: block; }
+  .pulse-heading.lc-heading { display: block; }
   .lc-heading .pulse-eyebrow { max-width: none; }
   .lc-heading h1 { font-size: clamp(2.875rem, 9.2vw, 5.25rem); line-height: 1.05; }
   .lc-heading .pulse-heading-deck { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; }
@@ -120,6 +120,10 @@
   .lc-diagram-node strong { font-size: 0.8125rem; }
   .lc-diagram-node small { font-size: 0.625rem; }
   .lc-receipt { font-size: 0.5rem; }
+}
+
+@media (max-width: 30rem) {
+  .pulse-heading.lc-heading h1 { font-size: clamp(2.875rem, 16vw, 4.75rem); }
 }
 
 @media (max-width: 25rem) {
