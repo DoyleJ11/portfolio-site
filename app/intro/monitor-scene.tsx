@@ -11,7 +11,7 @@ import { ease, entry, type MonitorFlight } from "./monitor-entry";
 
 // Distances are metres. The model pivot sits halfway up the tube housing.
 const studio = {
-  model: "/models/raster-15.glb",
+  model: "/models/raster-15-off.glb",
   pivotOffset: [0, -0.169, -0.019] as Vector3Tuple,
   camera: { position: [0.55, 0.15, 1.02] as Vector3Tuple, fov: 22, near: 0.02, far: 6 },
   target: [-0.024, -0.021, 0.033] as Vector3Tuple,
@@ -22,7 +22,6 @@ const studio = {
   rim: { position: [0.6, 2, -1.5] as Vector3Tuple, color: "#ffefd7", intensity: 1.15 },
   shadow: { left: -0.32, right: 0.32, top: 0.32, bottom: -0.32, near: 2.4, far: 4.8 },
   float: { lift: 0.0055, yaw: 0.042, roll: 0.009, speed: 0.68 },
-  glass: { color: "#151e20", roughness: 0.26 },
 };
 
 function Reflections() {
@@ -81,19 +80,6 @@ function Monitor({ flight, onReady, onArrival }: SceneProps) {
     initialAim: new Vector3(...studio.target), aim: new Vector3(), rotation: new Quaternion(),
   }), []);
 
-  useLayoutEffect(() => {
-    const original = screen.material;
-    const off = original.clone();
-    off.map = off.emissiveMap = null;
-    off.emissive.set(0);
-    off.color.set(studio.glass.color);
-    off.roughness = studio.glass.roughness;
-    screen.material = off;
-    return () => {
-      screen.material = original;
-      off.dispose();
-    };
-  }, [screen]);
   useEffect(() => { onReady(); }, [onReady]);
 
   useFrame(({ camera, size, setSize }, delta) => {

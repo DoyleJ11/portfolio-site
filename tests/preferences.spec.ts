@@ -36,7 +36,7 @@ test("a saved reduce override skips the live monitor and transition", async ({ p
   await page.addInitScript(() => localStorage.setItem("portfolio-motion", "reduce"));
   const sceneRequests: string[] = [];
   page.on("request", request => {
-    if (/raster-15\.glb|\/monitor-scene-[^/]+\.js/.test(request.url())) sceneRequests.push(request.url());
+    if (/raster-15(?:-off)?\.glb|\/monitor-scene-[^/]+\.js/.test(request.url())) sceneRequests.push(request.url());
   });
   await page.goto("/");
   await expect(page.locator(".monitor-poster")).toBeVisible();

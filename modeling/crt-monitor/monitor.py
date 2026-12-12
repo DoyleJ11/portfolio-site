@@ -774,9 +774,28 @@ def main():
     # The exporter already changes the basis of an empty's local coordinates.
     anchor = bpy.data.objects["ScreenAnchor"]
     anchor.rotation_euler.x = 0
-    bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB", use_selection=True,
-                              export_apply=True, export_yup=True, export_extras=True,
-                              export_cameras=False, export_lights=False, export_animations=False)
+    export_options = dict(export_format="GLB", use_selection=True, export_apply=True,
+                          export_yup=True, export_extras=True, export_cameras=False,
+                          export_lights=False, export_animations=False)
+    bpy.ops.export_scene.gltf(filepath=str(glb), **export_options)
+    # The landing shows unlit glass. Keep the illustrated material in the
+    # standalone model and editable scene, and export a second delivery model.
+    display = bpy.data.objects["ScreenDisplay"]
+    off = glass.copy()
+    off.name = "Display • powered-off glass"
+    shader = off.node_tree.nodes.get("Principled BSDF")
+    for socket in ("Base Color", "Emission Color"):
+        for link in list(shader.inputs[socket].links):
+            off.node_tree.links.remove(link)
+    shader.inputs["Base Color"].default_value = (*map(linear, (21, 30, 32)), 1)
+    shader.inputs["Emission Strength"].default_value = 0
+    shader.inputs["Roughness"].default_value = .26
+    display.active_material = off
+    try:
+        bpy.ops.export_scene.gltf(filepath=str(glb.with_name("raster-15-off.glb")), **export_options)
+    finally:
+        display.active_material = glass
+        bpy.data.materials.remove(off)
     anchor.rotation_euler.x = math.pi / 2
     bpy.ops.object.select_all(action="DESELECT")
     for scr in bpy.data.screens:

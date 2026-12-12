@@ -73,7 +73,7 @@ Use `npm run test:e2e -- --project=visual` to repeat just the comparisons on Win
 - `app/routes/` contains the pages and shared portfolio route layout. `app/intro/`, `app/workbench/`, and `app/case-studies/` hold their feature code.
 - `app/layout/`, `app/preferences/`, and `app/effects/` hold the shared footer, saved visitor preferences, and visual effects.
 - `app/assets/` contains fingerprinted media and its authoring sources. `public/` holds files served at fixed URLs, including the monitor model, fallback still, About photos, and résumé PDF.
-- `modeling/crt-monitor/` contains the editable Blender model, source script, and review renders.
+- `modeling/crt-monitor/` contains the editable Blender model, source script, and review renders. Running `monitor.py` in Blender exports both the illustrated standalone `raster-15.glb` and the landing page’s powered-off `raster-15-off.glb`.
 
 ## Hosting plan
 
