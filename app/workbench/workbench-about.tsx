@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { aboutEducation, aboutPhotos, photoIntervalMs } from "./about-content";
 import { useReducedMotion } from "../preferences/motion-preference";
 import "./workbench-about.css";
@@ -7,6 +7,7 @@ function AboutPhotos() {
   const reducedMotion = useReducedMotion(true);
   const carousel = useRef<HTMLDivElement>(null);
   const pointerPlayIntent = useRef(false);
+  const requestedSlide = useRef(0);
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -37,20 +38,32 @@ function AboutPhotos() {
     };
   }, []);
 
+  const advance = useCallback((direction: number) => {
+    const index = (requestedSlide.current + direction + aboutPhotos.length) % aboutPhotos.length;
+    requestedSlide.current = index;
+    const photo = carousel.current?.querySelectorAll<HTMLImageElement>("figure img")[index];
+    if (!photo || (photo.complete && photo.naturalWidth)) {
+      setCurrent(index);
+      return;
+    }
+    // Keep the current photo visible while the requested one loads. A later
+    // click wins, even when the earlier image finishes decoding last.
+    photo.loading = "eager";
+    const showIfCurrent = () => {
+      if (carousel.current && requestedSlide.current === index) setCurrent(index);
+    };
+    void photo.decode().then(showIfCurrent, showIfCurrent);
+  }, []);
+
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setInterval(
-      () => setCurrent((index) => (index + 1) % aboutPhotos.length),
-      photoIntervalMs,
-    );
+    const timer = window.setInterval(() => advance(1), photoIntervalMs);
     return () => window.clearInterval(timer);
-  }, [rotating]);
+  }, [rotating, advance]);
 
   function move(direction: number) {
     setPlaying(false);
-    setCurrent(
-      (index) => (index + direction + aboutPhotos.length) % aboutPhotos.length,
-    );
+    advance(direction);
   }
 
   if (aboutPhotos.length === 0) return null;
@@ -89,6 +102,8 @@ function AboutPhotos() {
               <img
                 src={photo.src}
                 srcSet={`${photo.small} 1x, ${photo.src} 2x`}
+                data-frame-exclude
+                loading="lazy"
                 alt={photo.alt}
                 width={800}
                 height={960}

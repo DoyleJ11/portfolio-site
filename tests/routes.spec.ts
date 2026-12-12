@@ -86,6 +86,31 @@ for (const project of ["pulse", "lovecapsule"]) {
   });
 }
 
+test("slow photo paging keeps the current slide visible and honors the latest click", async ({ page }) => {
+  let release!: () => void;
+  const delayed = new Promise<void>(resolve => { release = resolve; });
+  await page.route(/\/images\/about\/about-2[^/]*\.jpg$/i, async route => {
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await page.goto("/workbench#about", { waitUntil: "domcontentloaded" });
+    const carousel = page.locator("[data-live-carousel]");
+    const slide = carousel.locator('figure[aria-hidden="false"]');
+    const next = carousel.getByRole("button", { name: "Next photo" });
+    await slide.locator("img").evaluate(image => (image as HTMLImageElement).decode());
+    await next.click();
+    await expect(slide).toHaveAttribute("aria-label", "1 of 3");
+    await next.click();
+    await expect(slide).toHaveAttribute("aria-label", "3 of 3");
+    release();
+    await carousel.locator("figure img").nth(1).evaluate(image => (image as HTMLImageElement).decode());
+    await expect(slide).toHaveAttribute("aria-label", "3 of 3");
+  } finally {
+    release();
+  }
+});
+
 test("photo paging wraps, pauses and allows explicit play with reduced motion", async ({ page }) => {
   await page.goto("/workbench#about");
   const carousel = page.getByRole("group", { name: "Life outside of code" });

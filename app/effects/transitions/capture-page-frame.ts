@@ -8,7 +8,7 @@ let embeddedFonts: Promise<string> | undefined;
 const pageStyles = [
   "align-items", "aspect-ratio", "background-color", "border-radius",
   "border-top", "box-sizing", "color", "column-gap", "display", "font",
-  "grid-template-columns", "height",
+  "grid-template-columns", "grid-template-rows", "grid-row", "height",
   "left", "letter-spacing", "line-height", "margin-bottom", "margin-left",
   "margin-right", "margin-top", "max-width", "min-height", "object-fit",
   "object-position", "overflow", "padding-bottom", "padding-left",
@@ -46,6 +46,7 @@ export async function capturePageFrame(
     includeStyleProperties: pageStyles,
     // Prepare a stable base frame without the retro overlay or Workbench entrance layers.
     filter: (node) => node.tagName !== "LINK" &&
+      !node.hasAttribute?.("data-frame-exclude") &&
       !node.hasAttribute?.("data-retro-overlay") &&
       !node.hasAttribute?.("data-workbench-name-swap") &&
       !node.classList?.contains("crt-power-on"),

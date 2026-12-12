@@ -39,7 +39,7 @@ export function usePreparedPageFrame(
         import("./capture-page-frame"),
         import("./page-bleed-shader"),
         document.fonts.ready,
-        ...Array.from(element.querySelectorAll("img"), (image) => image.decode()),
+        ...Array.from(element.querySelectorAll<HTMLImageElement>("img:not([data-frame-exclude])"), image => image.decode()),
       ]);
       if (currentRevision !== revision) return;
 
