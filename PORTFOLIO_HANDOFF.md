@@ -21,6 +21,8 @@ Jackson approved the [performance and codebase audit](https://chatgpt.com/space/
 
 - **Transition preparation.** Workbench omits About photo pixels from its cached frame and keeps their layout boxes. Native lazy loading brings the overlapping slides in together. Paging keeps the current slide visible while the selected one loads. The production waterfall showed one request per photo and zero capture fetches at both tested densities. The sampled desktop heap fell from 34.6 MB after photo resizing to 24.9 MB. Verified the prepared shader, a visible second photo via SVG, an immediate SVG fallback, and all 52 browser tests.
 
+- **Remaining artwork.** The coast, phone mockup and name collage now ship as lossless WebP with identical decoded pixels and alpha. Their original PNGs remain as authoring sources. The three assets save 1.32 MB combined. Inspected direct and linked covers, both transition renderers and the name entrance on desktop and phone. All 25 screenshot references matched.
+
 ## Laptop setup
 
 Verified on macOS on December 7, 2026 with Node.js 24.1.0 and npm 11.3.0. The cloned repository is at `~/Desktop/portfolio-site`; run npm commands from that directory, where `package.json` lives. Dependencies installed with `npm ci`, type checking passed, and the production build pre-rendered the three routes present at setup. The production preview returned HTTP 200 for those routes and the monitor GLB. Inspected the rendered landing page, Workbench and Pulse, and checked the entrance and case study navigation. The README now includes macOS commands. No application changes were needed for this setup; the existing checkpoint review status is unchanged.

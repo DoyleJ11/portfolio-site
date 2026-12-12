@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { href, Link, useNavigate } from "react-router";
 import { isMotionReduced, useReducedMotion } from "../preferences/motion-preference";
-import nameCollage from "../assets/collageTitle_01.png";
+import nameCollage from "../assets/collageTitle_01.webp";
 import coast from "../assets/workbench-coast.webp";
 import bracket from "../assets/workbench-bracket.svg";
 import { useEntryViewport, type MonitorFlight } from "./monitor-entry";

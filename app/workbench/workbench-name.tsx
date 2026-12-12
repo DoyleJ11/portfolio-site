@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
-import nameCollage from "../assets/collageTitle_01.png";
+import nameCollage from "../assets/collageTitle_01.webp";
 
 const name = "Jackson Doyle";
 const firstNameLength = name.indexOf(" ");

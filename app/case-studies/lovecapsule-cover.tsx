@@ -1,5 +1,5 @@
-import phone from "../assets/lovecapsule-phone-mockup.png";
-import coast from "../assets/lovecapsule-coast.png";
+import phone from "../assets/lovecapsule-phone-mockup.webp";
+import coast from "../assets/lovecapsule-coast.webp";
 import { RetroMedia } from "../effects/retro/retro-media";
 
 export function LoveCapsuleCover() {
@@ -9,8 +9,8 @@ export function LoveCapsuleCover() {
         className="lovecapsule-cover-backdrop"
         src={coast}
         alt=""
-        width={2112}
-        height={1080}
+        width={1672}
+        height={941}
       />
       <img
         className="lovecapsule-cover-phone"
