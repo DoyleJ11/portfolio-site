@@ -1,6 +1,6 @@
 import { createImageProgram, uploadImageTexture } from "../image-shader";
 import lumaDissolve from "./luma-dissolve.frag?raw";
-import { transitionStyles, type TransitionStyle } from "./transition-style";
+import { transitionDurations, type TransitionStyle } from "./transition-style";
 
 const legacyFragmentSource = `
   #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -102,7 +102,7 @@ export function startPageBleedShader(
   revealMap: HTMLCanvasElement | null,
 ): (() => void) | null {
   if (!output.width || !output.height) return null;
-  const durationMs = transitionStyles[style].duration;
+  const durationMs = transitionDurations[style];
   const isDissolve = style === "luma-dissolve";
 
   let gl: WebGLRenderingContext | null;

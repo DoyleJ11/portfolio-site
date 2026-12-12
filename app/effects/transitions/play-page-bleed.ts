@@ -1,4 +1,4 @@
-import { transitionStyles, type TransitionStyle } from "./transition-style";
+import { transitionDurations, type TransitionStyle } from "./transition-style";
 import { createTransitionRevealMap } from "./transition-reveal-map";
 import type { PreparedPageFrame } from "./use-prepared-page-frame";
 import type { TransitionArtwork } from "./transition-artwork";
@@ -12,7 +12,6 @@ type BleedLayers = {
 
 export type PageBleedSnapshot = {
   markup: HTMLDivElement;
-  top: number;
   paneOffsetTop: number;
   paneOffsetLeft: number;
   frame: PreparedPageFrame | null;
@@ -54,9 +53,9 @@ function cropToViewport(
   // Put the treated artwork above the cached HTML at its click-time position.
   for (const { image: pixels, bounds, radius } of snapshot.artwork) {
     const x = Math.round(bounds.left * ratio);
-    const y = Math.round((bounds.top - snapshot.top) * ratio);
+    const y = Math.round(bounds.top * ratio);
     const w = Math.round(bounds.right * ratio) - x;
-    const h = Math.round((bounds.bottom - snapshot.top) * ratio) - y;
+    const h = Math.round(bounds.bottom * ratio) - y;
     context.save();
     context.beginPath();
     context.roundRect(x, y, w, h, radius * ratio);
@@ -74,7 +73,6 @@ export function playPageBleed(
   style: TransitionStyle,
 ) {
   const isDissolve = style === "luma-dissolve";
-  layer.style.top = `${snapshot.top}px`;
   layer.hidden = false;
   let active = true;
   let stopShader: (() => void) | null = null;
@@ -129,7 +127,7 @@ export function playPageBleed(
     if (map && mapImage) mapImage.setAttribute("href", map.toDataURL("image/jpeg", 0.94));
     layer.dataset.renderer = "svg";
     animations.forEach((animation) => animation.beginElement());
-    finishTimer = window.setTimeout(finish, transitionStyles[style].duration);
+    finishTimer = window.setTimeout(finish, transitionDurations[style]);
   }
 
   source.replaceChildren(snapshot.markup);

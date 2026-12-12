@@ -7,13 +7,13 @@ export type TransitionArtwork = {
   radius: number;
 };
 
-export function captureTransitionArtwork(pane: HTMLElement, clone: HTMLElement, viewportTop: number) {
+export function captureTransitionArtwork(pane: HTMLElement, clone: HTMLElement) {
   const artwork: TransitionArtwork[] = [];
   const copies = clone.querySelectorAll<HTMLElement>("[data-retro-overlay]");
   let useMarkup = false;
   pane.querySelectorAll<HTMLElement>("[data-retro-overlay]").forEach((overlay, index) => {
     const bounds = overlay.getBoundingClientRect();
-    if (!bounds.width || !bounds.height || bounds.bottom <= viewportTop || bounds.top >= window.innerHeight) return;
+    if (!bounds.width || !bounds.height || bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
 
     // cloneNode copies canvas dimensions, but its bitmap starts empty.
     const copy = copies[index];

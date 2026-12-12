@@ -25,19 +25,11 @@ npm.cmd run dev
 
 Open [the landing page](http://localhost:5173), select **Power on & enter** on the monitor, then select **Read case study** on Workbench to open Pulse or LoveCapsule. You can also open [Workbench](http://localhost:5173/workbench), [Pulse](http://localhost:5173/projects/pulse), or [LoveCapsule](http://localhost:5173/projects/lovecapsule) directly. In shells without PowerShell’s script execution restrictions, `npm` works in place of `npm.cmd`.
 
-To see the page bleed, open Pulse from Workbench with **Reduce motion** off. Workbench prepares the page in the background. When you open Pulse, the bleed takes the visible artwork with it, including the grain, scanlines, and current wave position if selected. An SVG fallback plays when the prepared frame or WebGL is unavailable. Turn on **Reduce motion** to compare the immediate route change. The control starts with the device preference and remembers your choice for this browser.
+## Motion and project transitions
 
-## Try the retro effects
+Opening a project from Workbench plays the 1.45-second luma dissolve. Workbench prepares a snapshot in the background. Early navigation and visible carousel photos use the SVG transition. A device preference for reduced motion gives visitors a still monitor and immediate navigation.
 
-On Workbench and Pulse, hover over **Testing** at the right end of the toolbar, tap it, or focus it and press Enter. Use **Effects** to choose a treatment for the project artwork. **CRT wave** rolls a band down the artwork and bends it near the pointer. **Dithered grain** adds a warmer, limited palette with a still texture. **CRT + grain** combines the palette and texture with the rolling band and scanlines. Choose **Off** to show the original artwork. The browser remembers your selection.
-
-**Reduce motion** keeps each effect still. On touch screens, both CRT treatments roll without pointer input when motion is enabled. Browsers without WebGL use static treatments.
-
-## Tune the page transition
-
-- The 1.45-second dissolve reveals the bright lines in the Pulse cover first. The page title emerges with the surrounding page as the Workbench heading breaks up into grain. The shader and SVG fallback share a small brightness map generated once per navigation. [Reveal map](./app/effects/transitions/transition-reveal-map.ts)
-- To compare the two animations, open **Testing** on Workbench, turn off **Reduce motion**, and choose **Pixel bleed (old)** or **Luma dissolve (new)** under **Transition**. Open Pulse, then go Back to try the other one. The choice is saved in this browser and controls both the WebGL shader and its SVG fallback. Pixel bleed lasts 1.04 seconds. [Transition settings](./app/effects/transitions/transition-style.ts)
-- The fragment shader controls how strongly the old scene influences the reveal and how quickly the threshold crosses the midtones. The SVG fallback mirrors that curve. [Dissolve shader](./app/effects/transitions/luma-dissolve.frag) · [SVG fallback](./app/effects/transitions/project-smear-filter.tsx)
+Returning visitors keep their saved motion override, retro treatment and transition style, including the 1.04-second pixel bleed. The browser tests exercise the saved choices directly. [Transition settings](./app/effects/transitions/transition-style.ts) · [Dissolve shader](./app/effects/transitions/luma-dissolve.frag) · [SVG fallback](./app/effects/transitions/project-smear-filter.tsx)
 
 ## Type check and production build
 
@@ -72,16 +64,16 @@ npm run test:e2e
 
 Playwright starts its own static preview on loopback port 4174. The route and preference tests exercise all four production routes in Chromium, Firefox and WebKit. To run just these portable checks on a Mac or Linux machine, use `npm run test:e2e -- --project=chromium --project=firefox --project=webkit`.
 
-The visual project compares Windows Chromium renders with the references in `tests/screenshots/win32/`. They came from a separate production build of commit `1810505`, using Playwright 1.66.0, light mode, local fonts and reduced motion. Widths are 1440, 820, 390 and 320 CSS pixels. The 390 px photo crops retain DPR 2 detail. Long case-study screenshots include all six sections. Check a failed comparison in `test-results/` before changing a reference.
+The visual project compares Windows Chromium renders with the references in `tests/screenshots/win32/`. The initial set came from a separate production build of commit `1810505`. Reviewed updates cover the phone heading and About photo encodings. Capture uses Playwright 1.66.0, light mode, local fonts and reduced motion. Widths are 1440, 820, 390 and 320 CSS pixels. The 390 px photo crops retain DPR 2 detail. Long case-study screenshots include all six sections. Check a failed comparison in `test-results/` before changing a reference.
 
 Use `npm run test:e2e -- --project=visual` to repeat just the comparisons on Windows. For an approved reference update, set `PORTFOLIO_TEST_CHECKOUT` to the path of the independently built control checkout and use Playwright’s explicit `--update-snapshots` option. The normal run leaves references untouched. Use the audit’s motion frame strips for camera and shader review.
 
 ## Repository structure
 
 - `app/routes/` contains the pages and shared portfolio route layout. `app/intro/`, `app/workbench/`, and `app/case-studies/` hold their feature code.
-- `app/layout/`, `app/preferences/`, and `app/effects/` hold the shared footer and menu, saved visitor preferences, and visual effects.
-- `app/assets/` contains media imported by the application. `public/` holds files served at fixed URLs, including the monitor model, fallback still, About photos, and résumé PDF.
-- `docs/` contains case study drafts and design references. `modeling/crt-monitor/` contains the editable Blender model, source script, and review renders.
+- `app/layout/`, `app/preferences/`, and `app/effects/` hold the shared footer, saved visitor preferences, and visual effects.
+- `app/assets/` contains fingerprinted media and its authoring sources. `public/` holds files served at fixed URLs, including the monitor model, fallback still, About photos, and résumé PDF.
+- `modeling/crt-monitor/` contains the editable Blender model, source script, and review renders.
 
 ## Hosting plan
 
@@ -96,13 +88,13 @@ The portfolio can use GitHub Pages on the existing public repository, with `jack
 
 Open [Pulse](http://localhost:5173/projects/pulse) for the first six-section draft: TL;DR, Problem, Solution, Engineering, Results, and Learnings. Desktop uses a sticky left section menu; on phones, use **On this page**. Section URLs such as `/projects/pulse#engineering` are shareable.
 
-The matchup and song-selection illustrations are placeholders for real gameplay captures. The [written draft](./docs/PULSE_CASE_STUDY_DRAFT.md) records the copy, source evidence, and editorial follow-ups. Page markup lives in `app/routes/pulse.tsx`, with its scoped styles in `app/case-studies/pulse-case-study.css`.
+The matchup and song-selection illustrations are placeholders for real gameplay captures. The [written draft](https://github.com/DoyleJ11/portfolio-site/blob/c0593b8d7baac1d11b19f75a946bb184f8ca7a3f/docs/PULSE_CASE_STUDY_DRAFT.md) records the copy, source evidence, and editorial follow-ups. Page markup lives in `app/routes/pulse.tsx`, with its scoped styles in `app/case-studies/pulse-case-study.css`.
 
 ## LoveCapsule case study draft
 
 LoveCapsule appears directly below Pulse on [Workbench](http://localhost:5173/workbench) and opens at [LoveCapsule](http://localhost:5173/projects/lovecapsule). It uses the same six sections, desktop sidebar and phone section menu. Footer links let visitors move between both case studies. The shared section components are in `app/case-studies/case-study.tsx`; LoveCapsule markup and styles are in `app/routes/lovecapsule.tsx` and `app/case-studies/lovecapsule-case-study.css`.
 
-The first draft covers the hidden date journal, special-date reveals, anniversary recap, access rules and custom editor. The envelope and app screens are placeholders; the reveal, access and save diagrams explain the inspected code. The [written draft](./docs/LOVECAPSULE_CASE_STUDY_DRAFT.md) records the copy, pinned source evidence and next editorial steps. It describes current private use and a planned public release. Test totals on the page are explicitly dated repository records, not tests rerun during this portfolio edit.
+The first draft covers the hidden date journal, special-date reveals, anniversary recap, access rules and custom editor. The envelope and app screens are placeholders; the reveal, access and save diagrams explain the inspected code. The [written draft](https://github.com/DoyleJ11/portfolio-site/blob/c0593b8d7baac1d11b19f75a946bb184f8ca7a3f/docs/LOVECAPSULE_CASE_STUDY_DRAFT.md) records the copy, pinned source evidence and next editorial steps. It describes current private use and a planned public release. Test totals on the page are explicitly dated repository records, not tests rerun during this portfolio edit.
 
 ## Workbench About section and photos
 

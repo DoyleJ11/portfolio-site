@@ -69,3 +69,28 @@ test("the monitor remains an entrance if the scene module fails", async ({ page 
   await expect(page).toHaveURL(/\/workbench$/);
   await expect(page.locator(".crt-power-on")).toHaveCount(0);
 });
+
+test("returning visitors receive motion and artwork updates from another tab", async ({ page, context }) => {
+  await page.goto("/projects/pulse");
+  const other = await context.newPage();
+  await other.goto("/workbench");
+  await other.evaluate(() => {
+    localStorage.setItem("portfolio-retro-effect", "dithered-grain");
+    localStorage.setItem("portfolio-motion", "allow");
+  });
+  await expect(page.locator("[data-retro-overlay]")).toHaveAttribute("data-retro-overlay", "dithered-grain");
+  await page.getByRole("link", { name: /Next: LoveCapsule/ }).click();
+  await expect(page.locator(".project-smear")).toBeVisible();
+});
+
+test("unavailable storage uses the device preference and default artwork", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", { get() { throw new DOMException("Blocked", "SecurityError"); } });
+  });
+  await page.goto("/workbench");
+  await expect(page.locator("[data-live-carousel]")).toHaveAttribute("data-reduced-motion", "true");
+  await expect(page.locator("[data-retro-overlay]")).toHaveCount(0);
+  await page.locator('main a[href="/projects/pulse"]').click();
+  await expect(page).toHaveURL(/\/projects\/pulse$/);
+  await expect(page.locator(".project-smear")).toBeHidden();
+});

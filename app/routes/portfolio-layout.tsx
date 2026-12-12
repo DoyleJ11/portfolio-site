@@ -1,9 +1,6 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import {
-  href,
-  Link,
   matchPath,
-  NavLink,
   Outlet,
   useLocation,
   useNavigationType,
@@ -14,7 +11,6 @@ import {
 } from "../preferences/motion-preference";
 import { ProjectSmearFilter } from "../effects/transitions/project-smear-filter";
 import { playPageBleed, type PageBleedSnapshot } from "../effects/transitions/play-page-bleed";
-import { TestingMenu } from "../layout/testing-menu";
 import { defaultTransition, transitionPreference, type TransitionStyle } from "../effects/transitions/transition-style";
 import { usePreparedPageFrame } from "../effects/transitions/use-prepared-page-frame";
 import { captureTransitionArtwork } from "../effects/transitions/transition-artwork";
@@ -31,7 +27,6 @@ export default function PortfolioLayout() {
   const reducedMotion = useReducedMotion();
   const atWorkbench = Boolean(matchPath("/workbench", location.pathname));
   const atProject = Boolean(matchPath("/projects/:project", location.pathname));
-  const header = useRef<HTMLElement>(null);
   const pane = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const overlaySource = useRef<HTMLDivElement>(null);
@@ -78,21 +73,18 @@ export default function PortfolioLayout() {
     const bounds = pane.current.getBoundingClientRect();
     // The shader and fallback keep this selection for the entire navigation.
     setPlaybackStyle(transitionPreference.get());
-    // Cover the full viewport when there is no toolbar to keep above the effect.
-    const top = header.current?.getBoundingClientRect().bottom ?? 0;
-    const paneOffsetTop = bounds.top - top;
     const markup = pane.current.cloneNode(true) as HTMLDivElement;
     markup.querySelectorAll("link").forEach((node) => node.remove());
     markup.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
-    markup.style.top = `${paneOffsetTop}px`;
+    markup.style.top = `${bounds.top}px`;
     markup.style.left = `${bounds.left}px`;
     markup.style.width = `${bounds.width}px`;
 
     const frame = preparedFrame.current;
     const livePhotos = pane.current.querySelector("[data-live-carousel]")?.getBoundingClientRect();
     // Keep an on-screen carousel current instead of using its older cached photo.
-    const photosVisible = livePhotos && livePhotos.bottom > top && livePhotos.top < window.innerHeight;
-    const artwork = captureTransitionArtwork(pane.current, markup, top);
+    const photosVisible = livePhotos && livePhotos.bottom > 0 && livePhotos.top < window.innerHeight;
+    const artwork = captureTransitionArtwork(pane.current, markup);
     const frameMatchesPane =
       frame?.width === pane.current.clientWidth &&
       frame.height === pane.current.clientHeight;
@@ -100,8 +92,7 @@ export default function PortfolioLayout() {
       locationKey: location.key,
       destination: link.pathname,
       markup,
-      top,
-      paneOffsetTop,
+      paneOffsetTop: bounds.top,
       paneOffsetLeft: bounds.left,
       artwork: artwork ?? [],
       frame: frameMatchesPane && artwork !== null && !photosVisible ? frame : null,
@@ -141,24 +132,6 @@ export default function PortfolioLayout() {
   return (
     <>
       <div onClickCapture={captureOutgoingPane}>
-        {/* <header className="site-bar" ref={header}>
-          <div className="site-bar-inner">
-            <Link className="site-brand" to={href("/")}>
-              Jackson Doyle
-            </Link>
-            <nav className="site-nav" aria-label="Portfolio">
-              <NavLink to={href("/workbench")}>Workbench</NavLink>
-              <NavLink
-                to={href("/projects/pulse")}
-                data-project-smear
-                prefetch="intent"
-              >
-                Pulse
-              </NavLink>
-            </nav>
-            <TestingMenu key={location.key} />
-          </div>
-        </header> */}
         <div className="portfolio-pane" id="page-top" ref={pane}>
           <Outlet />
           <SiteFooter />

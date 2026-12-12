@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { transitionStyles, type TransitionStyle } from "./transition-style";
+import { transitionDurations, type TransitionStyle } from "./transition-style";
 
 const revealDirection = `data:image/svg+xml,${encodeURIComponent(`
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -15,7 +15,7 @@ const revealDirection = `data:image/svg+xml,${encodeURIComponent(`
 `)}`;
 
 function filterTimeline(style: TransitionStyle) {
-  return { begin: "indefinite", dur: `${transitionStyles[style].duration}ms`, fill: "freeze" };
+  return { begin: "indefinite", dur: `${transitionDurations[style]}ms`, fill: "freeze" };
 }
 
 export function ProjectSmearFilter({
