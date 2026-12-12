@@ -1,6 +1,6 @@
 import { href, Link } from "react-router";
 import { LoveCapsuleCover } from "../case-studies/lovecapsule-cover";
-import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-studies/case-study";
+import { CaseStudyNavigation, CaseStudySection as Section } from "../case-studies/case-study";
 import "../case-studies/lovecapsule-case-study.css";
 import type { Route } from "./+types/lovecapsule";
 
@@ -70,7 +70,6 @@ function SaveDiagram() {
 }
 
 export default function LoveCapsule() {
-  const active = useActiveSection();
 
   return (
     <main className="page-width pulse-study lovecapsule-study">
@@ -89,7 +88,7 @@ export default function LoveCapsule() {
       </figure>
 
       <div className="pulse-study-layout">
-        <CaseStudyNavigation active={active} title="Inside LoveCapsule" caption={<>From an everyday date<br />to an anniversary ritual.</>} repository={repository} />
+        <CaseStudyNavigation title="Inside LoveCapsule" caption={<>From an everyday date<br />to an anniversary ritual.</>} repository={repository} />
         <article className="pulse-story" aria-label="LoveCapsule case study">
           <Section id="tldr" title="A hidden journal. A shared anniversary.">
             <p className="pulse-lead">I built LoveCapsule for my girlfriend and me to write about our dates, keep our thoughts hidden from each other, and open them together on our anniversary.</p>

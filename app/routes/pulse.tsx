@@ -1,7 +1,8 @@
 import { href, Link } from "react-router";
 import cover from "../assets/pulse-cover.png";
 import { RetroMedia } from "../effects/retro/retro-media";
-import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-studies/case-study";
+import { CaseStudyNavigation, CaseStudySection as Section } from "../case-studies/case-study";
+import "../case-studies/pulse-case-study.css";
 import type { Route } from "./+types/pulse";
 
 const repository = "https://github.com/DoyleJ11/Pulse";
@@ -64,7 +65,6 @@ function ArchitectureIllustration() {
 }
 
 export default function Pulse() {
-  const active = useActiveSection();
 
   return (
     <main className="page-width pulse-study">
@@ -88,7 +88,7 @@ export default function Pulse() {
       </figure>
 
       <div className="pulse-study-layout">
-        <CaseStudyNavigation active={active} title="Inside Pulse" caption={<>From the first pick<br />to the final verdict.</>} repository={repository} />
+        <CaseStudyNavigation title="Inside Pulse" caption={<>From the first pick<br />to the final verdict.</>} repository={repository} />
 
         <article className="pulse-story" aria-label="Pulse case study">
           <Section id="tldr" title="A music night, turned into a tournament.">

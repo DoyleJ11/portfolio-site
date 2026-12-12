@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import "./pulse-case-study.css";
+import "./case-study.css";
 
 const sections = [
   { id: "tldr", label: "TL;DR" },
@@ -12,7 +12,7 @@ const sections = [
 
 type SectionId = typeof sections[number]["id"];
 
-export function useActiveSection() {
+function useActiveSection() {
   const [active, setActive] = useState<SectionId>("tldr");
 
   useEffect(() => {
@@ -64,12 +64,12 @@ function SectionLinks({ active }: { active: SectionId }) {
   );
 }
 
-export function CaseStudyNavigation({ active, title, caption, repository }: {
-  active: SectionId;
+export function CaseStudyNavigation({ title, caption, repository }: {
   title: string;
   caption: ReactNode;
   repository: string;
 }) {
+  const active = useActiveSection();
   return (
     <>
       <aside className="pulse-sidebar">

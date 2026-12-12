@@ -25,6 +25,8 @@ Jackson approved the [performance and codebase audit](https://chatgpt.com/space/
 
 - **Toolbar retirement and hygiene.** Removed the hidden header, menu, control-only styles and writers. Existing storage keys, system motion changes, cross-tab updates and both renderers remain supported. Removed the three unused public SVG placeholders after checking source references, dynamic loading and production output. Historical case-study and design links now point at their retained revision. All 58 browser tests passed. AI instructions, handoff, modeling files and design sources remain available.
 
+- **Case-study organization.** The shared reading layout now lives in `app/case-studies/case-study.css`. Pulse alone imports its illustration stylesheet. The navigation owns active-section state. Scrolling through six sections on each study produced zero route component renders, down from six. LoveCapsule loaded 8,957 fewer CSS bytes and Pulse loaded 192 additional bytes. Direct screenshots passed and linked screenshots matched their previous pixels.
+
 ## Laptop setup
 
 Verified on macOS on December 7, 2026 with Node.js 24.1.0 and npm 11.3.0. The cloned repository is at `~/Desktop/portfolio-site`; run npm commands from that directory, where `package.json` lives. Dependencies installed with `npm ci`, type checking passed, and the production build pre-rendered the three routes present at setup. The production preview returned HTTP 200 for those routes and the monitor GLB. Inspected the rendered landing page, Workbench and Pulse, and checked the entrance and case study navigation. The README now includes macOS commands. No application changes were needed for this setup; the existing checkpoint review status is unchanged.
