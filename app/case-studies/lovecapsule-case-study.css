@@ -9,8 +9,6 @@
 .lc-heading .pulse-heading-deck { flex-shrink: 0; }
 .lc-project-status { display: flex; align-items: center; gap: 0.45rem; color: var(--pulse-muted); font-size: 0.75rem; }
 .lc-project-status > i { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: #7e9a80; }
-.lc-hero-art { aspect-ratio: 2112 / 1080; border-radius: 0.5rem; background: #e8c5b7; }
-.lc-cover-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lovecapsule-study .pulse-problem-statement { background: #f1e5dd; }
 .lovecapsule-study .pulse-sidebar-title { font-size: 1.6rem; line-height: 1.15; max-width: 10ch; }
 .lovecapsule-study .pulse-endnote { background: #edddd1; }
@@ -106,8 +104,6 @@
   .lc-heading .pulse-heading-deck { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; }
   .lc-heading .pulse-heading-deck > p { font-size: 0.875rem; }
   .lc-project-status { font-size: 0.625rem; white-space: nowrap; }
-  .lc-hero-art { aspect-ratio: 4 / 3; }
-  .lc-cover-image { object-fit: cover; }
   .lc-diagram-header > span:last-child:not(:first-child) { display: none; }
   .lc-recap-scene { padding: 1.5rem; gap: 1rem; }
   .lc-recap-intro > p { font-size: 1.75rem; }

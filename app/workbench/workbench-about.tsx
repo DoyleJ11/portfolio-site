@@ -156,21 +156,31 @@ export function WorkbenchAbout() {
       <div className="about-copy">
         <p className="about-eyebrow">A little about me</p>
         <h2 id="about-heading">Hi, I’m Jackson.</h2>
-        <p>
-          I’m a new grad software engineer who turns everyday ideas into
-          practical, playful experiences. Sometimes that’s a music game with
-          friends. Sometimes it’s a little diary for two.
-        </p>
-        <p className="about-education">
-          <span>Education</span>
-          {aboutEducation.school}
-          <small>{aboutEducation.degree}</small>
-        </p>
-        <p>
-          Outside of software, I love to make furniture, play video games
-          competitively, and am learning piano and Chinese! There’s always a new
-          project, a new piece, or a new hobby I'm diving way too deep into.
-        </p>
+        <div className="about-bio">
+          <p>
+            I'm a new grad software engineer with a particular interest in how
+            software looks, feels, and works. I enjoy bringing ideas to life
+            through code, and I'm currently looking for opportunities in frontend
+            or full-stack development.
+          </p>
+          <p>
+            Outside of software, I'm usually building furniture, climbing the
+            ranked ladder in a video game, or slowly getting better at piano and
+            Chinese. I tend to get pretty invested in whatever I'm learning, and
+            there's almost always something new I'm working on.
+          </p>
+        </div>
+        <div className="about-details">
+          <p className="about-education">
+            <span>Education</span>
+            {aboutEducation.school}
+            <small>{aboutEducation.degree}</small>
+          </p>
+          <p>Seattle, WA</p>
+          <a className="about-resume" href="/Doyle_Resume.pdf" download>
+            Download résumé <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
       <AboutPhotos />
     </section>

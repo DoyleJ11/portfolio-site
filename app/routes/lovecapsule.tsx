@@ -1,7 +1,6 @@
 import { href, Link } from "react-router";
-import cover from "../assets/lovecapsule-cover.svg";
+import { LoveCapsuleCover } from "../case-studies/lovecapsule-cover";
 import { CaseStudyNavigation, CaseStudySection as Section, useActiveSection } from "../case-studies/case-study";
-import { RetroMedia } from "../effects/retro/retro-media";
 import "../case-studies/lovecapsule-case-study.css";
 import type { Route } from "./+types/lovecapsule";
 
@@ -85,8 +84,8 @@ export default function LoveCapsule() {
         <div className="pulse-heading-deck"><p>Little moments, kept.<br />A story to open together.</p><span className="lc-project-status"><i /> In private use</span></div>
       </header>
       <figure className="pulse-hero-figure">
-        <RetroMedia className="lc-hero-art"><img className="lc-cover-image" data-transition-luma src={cover} alt="An illustrated envelope with a heart seal and a letter saved for an anniversary." width={2112} height={1080} /></RetroMedia>
-        <figcaption><span>LoveCapsule / Save now. Open together.</span><span>Envelope study · Placeholder artwork</span></figcaption>
+        <LoveCapsuleCover />
+        <figcaption><span>LoveCapsule / Save now. Open together.</span><span>Anniversary reveal · Mobile UI</span></figcaption>
       </figure>
 
       <div className="pulse-study-layout">

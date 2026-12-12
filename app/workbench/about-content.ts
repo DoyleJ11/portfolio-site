@@ -2,21 +2,21 @@
 // Paths start at /images/about/ (leave "public" out of the URL).
 export const aboutPhotos = [
   {
-    src: "/images/about/portrait-placeholder.svg",
-    alt: "Illustrated placeholder for a photo of Jackson.",
+    src: "/images/about/about-1.jpg",
+    alt: "Photo of Jackson smiling at dinner",
     caption: "A little life outside of code.",
     position: "50% 50%",
   },
   {
-    src: "/images/about/workshop-placeholder.svg",
-    alt: "Illustrated placeholder for a photo of Jackson in the workshop.",
-    caption: "Making something by hand.",
+    src: "/images/about/about-2.JPG",
+    alt: "Photo of Jackson hiking Mt Rainier",
+    caption: "Hiking Mt. Rainier!",
     position: "50% 50%",
   },
   {
-    src: "/images/about/everyday-placeholder.svg",
-    alt: "Illustrated placeholder for an everyday photo of Jackson.",
-    caption: "Always learning something new.",
+    src: "/images/about/about-3.JPG",
+    alt: "Photo of Jackson sitting on a rock viewing a scenic landscape",
+    caption: "Enjoying the beautiful PNW!",
     position: "50% 50%",
   },
 ] satisfies { src: string; alt: string; caption: string; position: string }[];

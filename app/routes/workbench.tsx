@@ -3,7 +3,8 @@ import { href, Link, useLocation, useNavigationType } from "react-router";
 import bracket from "../assets/workbench-bracket.svg";
 import coast from "../assets/workbench-coast.webp";
 import pulseCover from "../assets/pulse-cover.png";
-import loveCover from "../assets/lovecapsule-cover.svg";
+import loveCover from "../assets/lovecapsule-phone-mockup.png";
+import { LoveCapsuleCover } from "../case-studies/lovecapsule-cover";
 import { useReducedMotion } from "../preferences/motion-preference";
 import { RetroMedia } from "../effects/retro/retro-media";
 import { WorkbenchPowerOn } from "../intro/workbench-power-on";
@@ -81,14 +82,7 @@ export default function Workbench() {
         data-project-smear
         prefetch="intent"
       >
-        <RetroMedia className="workbench-love-media">
-          <img
-            src={loveCover}
-            alt="An illustrated love letter in an envelope, saved to open on an anniversary."
-            width={2112}
-            height={1080}
-          />
-        </RetroMedia>
+        <LoveCapsuleCover />
         <div className="project-caption workbench-caption">
           <div>
             <h2 id="featured-love-title">LoveCapsule</h2>

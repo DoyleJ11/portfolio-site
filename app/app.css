@@ -614,15 +614,25 @@ a:focus-visible,
   overflow: hidden;
 }
 
-.workbench-media {
+.workbench-media,
+.lovecapsule-cover {
   background: #51758a;
 }
 
-.workbench-coast {
+.workbench-coast,
+.lovecapsule-cover-backdrop {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.lovecapsule-cover-phone {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: 90%;
+  margin: auto;
 }
 
 .workbench-bracket {
@@ -791,11 +801,13 @@ a:focus-visible,
 }
 
 @media (max-width: 42rem) {
-  .workbench-media {
+  .workbench-media,
+  .lovecapsule-cover {
     aspect-ratio: 4 / 3;
   }
 
-  .workbench-coast {
+  .workbench-coast,
+  .lovecapsule-cover-backdrop {
     object-position: 62% center;
   }
 
@@ -832,19 +844,4 @@ a:focus-visible,
 /* Keep the two Workbench projects in one generous editorial column. */
 .workbench .featured-project + .featured-project {
   margin-top: clamp(3.5rem, 7vw, 6rem);
-}
-
-.workbench-love-media {
-  background: #e8c5b7;
-}
-
-.workbench-love-media > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 42rem) {
-  .workbench-love-media { aspect-ratio: 4 / 3; }
 }

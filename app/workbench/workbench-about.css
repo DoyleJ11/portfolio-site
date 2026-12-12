@@ -9,6 +9,11 @@
   scroll-margin-top: 2rem;
 }
 
+.about-copy {
+  max-width: 47ch;
+  font-size: 0.9375rem;
+}
+
 .about-eyebrow {
   color: var(--text-muted);
   font-size: 0.6875rem;
@@ -23,22 +28,28 @@
   margin-block: 1rem 1.5rem;
 }
 
-.about-copy > p:not(.about-eyebrow):not(.about-education) {
-  max-width: 47ch;
+.about-bio {
+  display: grid;
+  gap: 1rem;
   color: #65594f;
-  font-size: 0.9375rem;
   line-height: 1.85;
 }
 
-.about-copy > .about-education {
+.about-details {
   display: grid;
-  gap: 0.2rem;
-  margin-block: 1.5rem;
-  padding-left: 1rem;
-  border-left: 2px solid #a7ad95;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-block-start: 1.5rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--rule);
   color: #403a31;
   font-size: 0.8125rem;
   line-height: 1.6;
+}
+
+.about-education {
+  display: grid;
+  gap: 0.2rem;
 }
 
 .about-education > span {
@@ -48,6 +59,24 @@
   text-transform: uppercase;
 }
 .about-education > small { font-size: 0.75rem; color: #695c4f; }
+
+.about-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  color: var(--accent);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.about-resume:hover {
+  border-color: var(--accent);
+  background: #eef0e8;
+}
 
 .about-photos { min-width: 0; width: 100%; max-width: 21rem; justify-self: center; }
 .about-photo-stack { position: relative; isolation: isolate; margin-inline: 0.625rem; }
@@ -73,13 +102,14 @@
 @media (max-width: 56rem) {
   .workbench-about { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: 2.5rem; }
   .about-copy h2 { font-size: 2.25rem; }
-  .about-copy > p:not(.about-eyebrow):not(.about-education) { font-size: 0.875rem; line-height: 1.8; }
+  .about-copy { font-size: 0.875rem; }
+  .about-bio { line-height: 1.8; }
 }
 
 @media (max-width: 42rem) {
   .workbench-about { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
   .about-copy h2 { font-size: clamp(2rem, 7.5vw, 2.625rem); }
-  .about-copy > p:not(.about-eyebrow):not(.about-education) { max-width: 50ch; font-size: 0.9375rem; }
+  .about-copy { max-width: 50ch; font-size: 0.9375rem; }
   .about-photos { max-width: 17.5rem; }
   .about-photo-controls { margin-top: 1rem; }
 }
